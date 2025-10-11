@@ -1,4 +1,3 @@
-## Pacsea
 
 Fast TUI for searching, inspecting, and queueing pacman/AUR packages on Arch Linux—keyboard-first, written in Rust.
 
