@@ -1,4 +1,3 @@
-## Installation
 
 Comprehensive installation options for Pacsea on Arch Linux (and derivatives): prerequisites, AUR helpers, stable/gIT packages, building from source, clipboard support, and verification.
 
