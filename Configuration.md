@@ -1,4 +1,3 @@
-## Configuration
 
 Configure Pacsea’s theme, layout, behavior, and keybindings through a simple `key = value` file. This page documents locations, precedence, live‑reload, diagnostics, keys, and examples.
 
