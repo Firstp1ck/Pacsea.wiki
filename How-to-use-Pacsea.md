@@ -1,4 +1,3 @@
-## How to use Pacsea
 
 A practical, step‑by‑step guide for getting productive with Pacsea’s keyboard‑first TUI on Arch Linux.
 
