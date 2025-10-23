@@ -12,7 +12,10 @@ Pacsea supports AUR operations via `paru` or `yay`. If neither is found on `PATH
 
 Install an AUR helper (pick one):
 ```bash
-sudo pacman -S --needed base-devel git
+sudo pacman -S --needed base-devel git rustup
+
+# Setup Rust
+rustup default stable
 
 # paru
 git clone https://aur.archlinux.org/paru.git
