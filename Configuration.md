@@ -1,10 +1,14 @@
 
-Configure Pacsea’s theme, layout, behavior, and keybindings through a simple `key = value` file. This page documents locations, precedence, live‑reload, diagnostics, keys, and examples.
+Configure Pacsea's theme, layout, behavior, and keybindings through three separate configuration files. This page documents locations, precedence, live‑reload, diagnostics, keys, and examples.
 
 ### Locations and precedence
-- Primary: `$XDG_CONFIG_HOME/pacsea/pacsea.conf` (fallback: `~/.config/pacsea/pacsea.conf`)
-- Development preference: repo `config/pacsea.conf` is preferred while running with `cargo run`
-- On first run, Pacsea creates a config and appends any missing known keys non‑destructively
+- Primary config directory: `$XDG_CONFIG_HOME/pacsea/` (fallback: `~/.config/pacsea/`)
+- Three config files:
+  - `settings.conf` — app behavior (layout, defaults, visibility, scans, news, mirrors, etc.)
+  - `theme.conf` — colors and styling
+  - `keybinds.conf` — keyboard shortcuts for all actions
+- Development preference: repo `config/` files are preferred while running with `cargo run`
+- On first run, Pacsea creates all three config files and appends any missing known keys non‑destructively
 
 ### Format
 - Lines: `key = value`
@@ -13,7 +17,19 @@ Configure Pacsea’s theme, layout, behavior, and keybindings through a simple `
 - Modifiers for keybindings: `SUPER`, `CTRL`, `SHIFT`, `ALT`
 
 ### Live reload
-- Press `Ctrl+R` to reload `pacsea.conf` at runtime
+
+**Theme reload (`theme.conf`):**
+- Press `Ctrl+R` to explicitly reload `theme.conf` at runtime
+- Theme colors and styling are cached in memory, so changes require an explicit reload
+- A toast message confirms when the theme is reloaded successfully
+
+**Settings and keybinds (`settings.conf`, `keybinds.conf`):**
+- These files are **not cached** — they're read fresh from disk every time they're accessed
+- Changes to `settings.conf` (including `preferred_terminal`, `locale`, `skip_preflight`, etc.) take effect automatically on the next access
+- Changes to `keybinds.conf` take effect automatically on the next access
+- No explicit reload needed — they're always up-to-date
+
+**Note:** While `Ctrl+R` explicitly reloads `theme.conf`, settings and keybinds are always fresh because they're read from disk whenever `settings()` is called during normal operation. The toast message only mentions theme reload since that's the only cached config file.
 
 ### Validation and diagnostics
 The loader reports precise issues with line numbers and suggestions:
@@ -23,20 +39,58 @@ The loader reports precise issues with line numbers and suggestions:
 - Duplicate keys
 - Invalid color values
 
-### Application settings
+### Application settings (`settings.conf`)
+
+**Layout**:
 - `layout_left_pct`, `layout_center_pct`, `layout_right_pct` — middle row pane widths; must sum to 100
+
+**Behavior**:
 - `app_dry_run_default` — `true`/`false`; default dry‑run behavior at startup
 - `sort_mode` — `alphabetical` | `aur_popularity` | `best_matches`
 - `show_recent_pane`, `show_install_pane`, `show_keybinds_footer` — pane/footer visibility
+
+**Preflight modal**:
+- `skip_preflight` — `true`/`false`; when `true`, bypasses the Preflight confirmation modal and executes install/remove/downgrade actions immediately (default: `true`)
+
+**Clipboard**:
 - `clipboard_suffix` — text appended when copying PKGBUILD from the viewer
 
+**Mirrors** (for system updates):
+- `selected_countries` — comma-separated list of countries (e.g., "Switzerland, Germany, Austria") or "Worldwide"
+- `mirror_count` — number of HTTPS mirrors to consider when updating (default: 20)
+
+**Security scans** (default scan configuration):
+- `scan_do_clamav` — `true`/`false`; enable ClamAV scanning
+- `scan_do_trivy` — `true`/`false`; enable Trivy scanning
+- `scan_do_semgrep` — `true`/`false`; enable Semgrep scanning
+- `scan_do_shellcheck` — `true`/`false`; enable ShellCheck scanning
+- `scan_do_virustotal` — `true`/`false`; enable VirusTotal scanning
+- `scan_do_custom` — `true`/`false`; enable custom pattern scanning
+- `scan_do_sleuth` — `true`/`false`; enable aur-sleuth scanning
+
+**News**:
+- `news_read_symbol` — symbol for read items (default: `✓`)
+- `news_unread_symbol` — symbol for unread items (default: `∘`)
+
+**VirusTotal**:
+- `virustotal_api_key` — API key for VirusTotal scans (optional, can also be configured via Optional Deps modal)
+
+**Terminal**:
+- `preferred_terminal` — preferred terminal emulator binary (optional, e.g., `alacritty`, `kitty`)
+
+**Package selection marker**:
+- `package_marker` — visual marker style: `full_line` | `front` | `end` (default: `front`)
+
+**Language / Locale**:
+- `locale` — locale code for translations (e.g., `en-US`, `de-DE`). Leave empty to auto-detect from system locale. Available locales: `en-US`, `de-DE` (more coming soon)
+
 ### Sorting persistence
-When you change sorting from the UI, Pacsea persists `sort_mode` back to `pacsea.conf`, preserving comments.
+When you change sorting from the UI, Pacsea persists `sort_mode` back to `settings.conf`, preserving comments.
 
 ### Pane visibility persistence
-Toggling the Recent/Install panes or the Keybinds footer from the UI persists `show_recent_pane`, `show_install_pane`, `show_keybinds_footer` to `pacsea.conf`.
+Toggling the Recent/Install panes or the Keybinds footer from the UI persists `show_recent_pane`, `show_install_pane`, `show_keybinds_footer` to `settings.conf`.
 
-### Keybindings
+### Keybindings (`keybinds.conf`)
 
 Format examples:
 ```ini
@@ -85,6 +139,17 @@ keybind_search_normal_insert = i
 keybind_search_normal_select_left = h
 keybind_search_normal_select_right = l
 keybind_search_normal_delete = d
+keybind_search_normal_clear = Shift+Del
+
+# SEARCH — Normal Mode (Menus)
+keybind_toggle_config = Shift+C
+keybind_toggle_options = Shift+O
+keybind_toggle_panels = Shift+P
+
+# SEARCH — Normal Mode (Other)
+keybind_search_normal_open_status = Shift+S
+keybind_search_normal_import = Shift+I
+keybind_search_normal_export = Shift+E
 
 # RECENT — Navigation
 keybind_recent_move_up = k
@@ -115,12 +180,16 @@ keybind_install_clear = Shift+Del
 keybind_install_find = /
 keybind_install_to_search = Esc
 keybind_install_focus_left = Left
+
+# NEWS — Actions
+keybind_news_mark_read = r
+keybind_news_mark_all_read = CTRL+R
 ```
 
 Recognized aliases (compatibility):
-- `keybind_help_overlay`, `keybind_reload`, `keybind_quit`, `keybind_pkgbuild`, `keybind_toggle_pkgbuild`, `keybind_sort`, `keybind_next_pane`, `keybind_switch_pane`, `recent_visible`, `install_visible`, `show_install_list`, `keybinds_visible`, `copy_suffix`, `results_sort`
+- `keybind_help_overlay`, `keybind_reload`, `keybind_quit`, `keybind_pkgbuild`, `keybind_toggle_pkgbuild`, `keybind_sort`, `keybind_next_pane`, `keybind_switch_pane`
 
-### Theme keys
+### Theme keys (`theme.conf`)
 
 Preferred names (with legacy aliases in parentheses):
 - Background: `background_base` (`base`, `background`), `background_mantle` (`mantle`), `background_crust` (`crust`)
@@ -129,7 +198,7 @@ Preferred names (with legacy aliases in parentheses):
 - Text: `text_primary` (`text`), `text_secondary` (`subtext0`), `text_tertiary` (`subtext1`)
 - Accents/Semantics: `accent_interactive` (`sapphire`, `accent_info`), `accent_heading` (`mauve`, `accent_primary`), `accent_emphasis` (`lavender`, `accent_border`), `semantic_success` (`green`), `semantic_warning` (`yellow`), `semantic_error` (`red`)
 
-Example theme block:
+Example theme block (Catppuccin Mocha):
 ```ini
 background_base = #1e1e2e
 background_mantle = #181825
@@ -149,10 +218,13 @@ semantic_warning = #f9e2af
 semantic_error   = #f38ba8
 ```
 
+The `theme.conf` file includes commented examples for alternative themes (Light, Tokyo Night, Nord, Dracula) that you can uncomment and use.
+
 ### Persistence and auto‑append
-On startup, Pacsea appends any missing known keys to `pacsea.conf` (non‑destructive) so you always have a complete, self‑documenting config.
+On startup, Pacsea appends any missing known keys to all three config files (non‑destructive) so you always have a complete, self‑documenting config.
 
 ### Troubleshooting configuration
 - If you see an alert about unknown/missing/duplicate keys, check the reported line numbers and fix the entries.
-- If pane widths don’t add up to 100, Pacsea falls back to defaults at runtime.
+- If pane widths don't add up to 100, Pacsea falls back to defaults at runtime.
 - Colors must be `#RRGGBB` or `R,G,B` (0‑255). Invalid values are reported.
+- Config files are separate: `settings.conf` for behavior, `theme.conf` for colors, `keybinds.conf` for shortcuts.

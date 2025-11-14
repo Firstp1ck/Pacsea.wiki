@@ -45,6 +45,10 @@ Review the queue:
 
 Install behavior:
 - Press Enter in the Install pane to confirm installing all queued packages.
+- **Preflight modal**: By default, Pacsea shows a Preflight confirmation modal (unless `skip_preflight = true` in `settings.conf`). This allows you to:
+  - Inspect dependencies and files that will be installed/removed
+  - Review config conflicts
+  - **For AUR packages**: Press S to run security scans before installing
 - If any AUR package is present, Pacsea installs the whole queue via your AUR helper (prefers `paru`, falls back to `yay`).
 - Otherwise, official packages are installed with `sudo pacman -S --needed --noconfirm`.
 - In `--dry-run`, Pacsea prints the exact commands instead of making changes.
@@ -67,13 +71,69 @@ Safety:
 
 ---
 
+## Security scans for AUR packages
+
+Pacsea includes a comprehensive security scanning workflow for AUR packages:
+
+**Available scanners**:
+- **ClamAV**: Antivirus scanning for malware
+- **Trivy**: Filesystem vulnerability scanning
+- **Semgrep**: Static analysis checks
+- **ShellCheck**: Linting for PKGBUILD and .install scripts
+- **VirusTotal**: Hash lookups (requires API key configuration)
+- **Custom patterns**: Suspicious pattern scanning
+- **aur-sleuth**: LLM-based audit tool
+
+**How to use**:
+1. Queue AUR packages for installation
+2. Press Enter to open the Preflight confirmation dialog
+3. Press **S** to open the Scan Configuration modal
+4. Toggle scanners on/off with Space
+5. Press Enter to run selected scans
+6. Review the comprehensive scan summary showing:
+   - Infections found (ClamAV)
+   - Vulnerabilities by severity (Trivy)
+   - Semgrep findings count
+   - VirusTotal statistics
+   - ShellCheck results
+   - Custom pattern matches
+   - aur-sleuth audit results
+
+**VirusTotal API Setup**: Configure your VirusTotal API key directly from the Optional Deps modal. Press Enter on the "Security: VirusTotal API" entry to open the API key page, then paste and save your key.
+
+## TUI Optional Deps
+
+Options → "Optional Deps" opens a dedicated view to install and verify recommended helper tools:
+
+**Features**:
+- Environment-aware defaults (detects Wayland/X11, desktop environment, distro)
+- Desktop-aware preferences (e.g., GNOME Terminal on GNOME, Klipper on KDE)
+- Shows installation status for each tool
+- Press Enter on any entry to install missing packages
+- Categories include:
+  - Editors (nvim, vim, helix, emacs/emacsclient, nano)
+  - Terminals (alacritty, kitty, ghostty, xterm, gnome-terminal, konsole, xfce4-terminal, tilix, mate-terminal)
+  - Clipboard utilities (wl-clipboard for Wayland, xclip for X11)
+  - Mirror updaters (reflector, pacman-mirrors, eos-rankmirrors, cachyos-rate-mirrors)
+  - AUR helpers (paru, yay)
+  - Security utilities (ClamAV, Trivy, Semgrep, ShellCheck, VirusTotal API setup, aur-sleuth)
+  - Package downgrade (downgrade)
+
+The modal blocks main UI interactions to prevent accidental clicks/keys while configuring.
+
 ## System update dialog
 
-Options → “Update System” opens a checklist to run common maintenance actions in a terminal:
-- Update Arch mirrors (optionally pick a country)
+Options → "Update System" opens a checklist to run common maintenance actions in a terminal:
+- Update Arch mirrors (optionally pick a country, distro-aware tool selection)
 - Update system packages (sudo pacman -Syu)
 - Update AUR packages (paru/yay)
 - Clear pacman and AUR caches
+
+**Distro-aware behavior**: Pacsea automatically detects your distribution and uses the appropriate mirror tool:
+- **Manjaro**: Uses `pacman-mirrors`
+- **EndeavourOS**: Uses `eos-rankmirrors`
+- **CachyOS**: Uses `cachyos-rate-mirrors`
+- **Standard Arch**: Uses `reflector`
 
 Use Space to toggle items and Enter to execute the selected actions.
 
@@ -98,7 +158,8 @@ Clipboard helper:
 
 ## News and status indicators
 
-- Options → “Arch Linux News” shows the latest items. Titles with “critical” or “require(s) manual intervention” are highlighted; Enter opens the link.
+- Options → "Arch Linux News" shows the latest items. Titles with "critical" or "require(s) manual intervention" are highlighted; Enter opens the link.
+- **News actions**: Press `r` to mark an item as read, `CTRL+R` to mark all as read
 - At startup, if there is news dated today (UTC), the News popup opens automatically; otherwise a toast indicates no news.
 - A compact AUR/Arch status indicator shows whether services are operational or have incidents today.
 
@@ -108,7 +169,7 @@ Clipboard helper:
 
 Panels dropdown:
 - Quickly hide/show the Recent pane, the Install/Remove pane, and the Keybinds footer.
-- Your choices persist in `pacsea.conf` and are restored on next run.
+- Your choices persist in `settings.conf` (`show_recent_pane`, `show_install_pane`, `show_keybinds_footer`) and are restored on next run.
 
 ---
 
@@ -124,7 +185,9 @@ Search pane:
 - Add to install: Space
 - Install selected: Enter
 - Toggle Normal/Insert: Esc / `i`
-- Normal mode: `h`/`l` to extend select, `d` to delete, `j`/`k` to move list selection
+- Normal mode: `h`/`l` to extend select, `d` to delete, `j`/`k` to move list selection, `Shift+Del` to clear
+- Normal mode menus: `Shift+C` (Config), `Shift+O` (Options), `Shift+P` (Panels)
+- Normal mode actions: `Shift+S` (open Arch status), `Shift+I` (import packages), `Shift+E` (export Install list)
 
 Recent pane:
 - Move: `j` / `k`, or ↑ / ↓
@@ -139,6 +202,7 @@ Install pane:
 
 Details & PKGBUILD:
 - Open URL: Ctrl+Shift+left‑click on URL
-- Show/Hide PKGBUILD: Mouse left‑click on label; Esc closes
+- Show/Hide PKGBUILD: Mouse left‑click on label or `CTRL+X`; Esc closes
+- Copy PKGBUILD: Click "Copy PKGBUILD" button (requires `wl-clipboard` on Wayland or `xclip` on X11)
 
 For a complete, always‑current keybindings table, see the README’s Keybindings section.

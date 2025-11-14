@@ -1,0 +1,587 @@
+
+# Troubleshooting
+
+This guide helps you diagnose and resolve common issues with Pacsea. If you encounter a problem, follow these steps to gather information and find a solution.
+
+## Before Reporting Issues
+
+**IMPORTANT**: Always run Pacsea with debug logging enabled when reporting issues. This provides crucial diagnostic information.
+
+### Enabling Debug Logging
+
+**Method 1: Using the verbose flag (recommended)**
+```bash
+pacsea --verbose
+# or short form:
+pacsea -v
+```
+
+**Method 2: Using log-level flag**
+```bash
+pacsea --log-level debug
+```
+
+**Method 3: Using environment variable**
+```bash
+RUST_LOG=pacsea=debug pacsea
+```
+
+**For very detailed tracing (preflight operations):**
+```bash
+PACSEA_PREFLIGHT_TRACE=1 pacsea --log-level trace
+```
+
+### Locating Log Files
+
+Pacsea writes logs to:
+```
+~/.config/pacsea/logs/pacsea.log
+```
+
+To view the latest log entries:
+```bash
+tail -f ~/.config/pacsea/logs/pacsea.log
+# or view the entire log:
+cat ~/.config/pacsea/logs/pacsea.log
+```
+
+### Extracting Warnings and Errors from Logs
+
+When troubleshooting, it's often helpful to filter the log file for warnings and errors only. Here are several methods:
+
+**Method 1: Using grep (recommended)**
+```bash
+# Extract all warnings and errors
+grep -E "(WARN|ERROR|error|warn)" ~/.config/pacsea/logs/pacsea.log
+
+# Case-insensitive search
+grep -iE "(warn|error)" ~/.config/pacsea/logs/pacsea.log
+
+# Show context (5 lines before and after each match)
+grep -E "(WARN|ERROR|error|warn)" -A 5 -B 5 ~/.config/pacsea/logs/pacsea.log
+
+# Extract only from the last 1000 lines (most recent)
+tail -1000 ~/.config/pacsea/logs/pacsea.log | grep -E "(WARN|ERROR|error|warn)"
+```
+
+**Method 2: Extract warnings and errors separately**
+```bash
+# Extract only warnings
+grep -i "warn" ~/.config/pacsea/logs/pacsea.log > warnings.txt
+
+# Extract only errors
+grep -i "error" ~/.config/pacsea/logs/pacsea.log > errors.txt
+
+# View both files
+cat warnings.txt errors.txt
+```
+
+**Method 3: Using awk (for more control)**
+```bash
+# Extract lines containing WARN or ERROR (case-insensitive)
+awk '/[Ww][Aa][Rr][Nn]|[Ee][Rr][Rr][Oo][Rr]/' ~/.config/pacsea/logs/pacsea.log
+
+# Extract with timestamps
+awk '/[Ww][Aa][Rr][Nn]|[Ee][Rr][Rr][Oo][Rr]/ {print}' ~/.config/pacsea/logs/pacsea.log
+```
+
+**Method 4: Save filtered output to a file**
+```bash
+# Save all warnings and errors to a separate file for easy sharing
+grep -E "(WARN|ERROR|error|warn)" ~/.config/pacsea/logs/pacsea.log > pacsea-errors-warnings.txt
+
+# Then you can easily share this file when reporting issues
+cat pacsea-errors-warnings.txt
+```
+
+**Method 5: Real-time monitoring of errors/warnings**
+```bash
+# Watch for new warnings/errors as they occur
+tail -f ~/.config/pacsea/logs/pacsea.log | grep --line-buffered -E "(WARN|ERROR|error|warn)"
+```
+
+**Example output:**
+```
+2024-01-15 10:23:45.123 [WARN] failed to open log file; using stderr
+2024-01-15 10:23:46.456 [ERROR] Failed to execute pacman -Fl package-name: No such file or directory
+2024-01-15 10:23:47.789 [WARN] AUR search failed: timeout
+```
+
+**Pro tip:** When reporting issues, include the filtered warnings/errors output along with a brief description of what you were doing when the issue occurred.
+
+**When reporting issues, please include:**
+1. **Warnings and errors from logs** (see [Extracting Warnings and Errors from Logs](#extracting-warnings-and-errors-from-logs) section above)
+2. Your Pacsea version (`pacsea --version` or check AUR package)
+3. Your distribution and version
+4. Terminal emulator and display server (Wayland/X11)
+5. Steps to reproduce the issue
+6. Relevant log sections if needed (use the extraction methods above to filter)
+
+---
+
+## Common Issues and Solutions
+
+### AUR Search Errors
+
+**Symptoms:**
+- No AUR packages appear in search results
+- Error messages about AUR connectivity
+- Timeout errors when searching
+
+**Solutions:**
+
+1. **Check your network connection:**
+   ```bash
+   ping aur.archlinux.org
+   curl -I https://aur.archlinux.org
+   ```
+
+2. **Verify AUR helper is installed:**
+   ```bash
+   which paru  # or: which yay
+   ```
+   If neither is found, install one:
+   ```bash
+   # Install paru
+   git clone https://aur.archlinux.org/paru.git
+   cd paru && makepkg -si
+   
+   # Or install yay
+   git clone https://aur.archlinux.org/yay.git
+   cd yay && makepkg -si
+   ```
+
+3. **Test AUR helper directly:**
+   ```bash
+   paru -Ss package-name  # or: yay -Ss package-name
+   ```
+
+4. **Check firewall/proxy settings:**
+   - Ensure port 443 (HTTPS) is not blocked
+   - If behind a proxy, configure it in your environment
+
+5. **Clear Pacsea cache:**
+   ```bash
+   pacsea --clear-cache
+   ```
+
+6. **Run with debug logging to see detailed error messages:**
+   ```bash
+   pacsea --verbose
+   # Check ~/.config/pacsea/logs/pacsea.log for specific errors
+   ```
+
+---
+
+### Installs Don't Start
+
+**Symptoms:**
+- Nothing happens when pressing Enter to install
+- No terminal window opens
+- Installation commands don't execute
+
+**Solutions:**
+
+1. **Verify terminal emulator is installed:**
+   Pacsea tries these terminals in order:
+   - `alacritty`, `kitty`, `ghostty`, `xterm`
+   - `gnome-terminal`, `konsole`, `xfce4-terminal`, `tilix`, `mate-terminal`
+   - If no terminal emulator is found, Pacsea attempts to execute commands directly via `bash`, but this may not work properly if you're not already in a terminal environment
+
+   **Install at least one terminal emulator:**
+   ```bash
+   sudo pacman -S alacritty  # or your preferred terminal
+   ```
+
+2. **Set preferred terminal in config:**
+   Edit `~/.config/pacsea/settings.conf`:
+   ```ini
+   preferred_terminal = alacritty
+   ```
+   Changes to `preferred_terminal` take effect automatically (settings are read fresh from disk). For theme changes, press `Ctrl+R` to reload.
+
+3. **Test sudo access:**
+   ```bash
+   sudo -v
+   ```
+   If this fails, configure sudo properly:
+   ```bash
+   # Add your user to wheel group (if not already)
+   sudo usermod -aG wheel $USER
+   # Log out and back in for changes to take effect
+   ```
+
+4. **Verify sudoers configuration:**
+   Ensure your user can run sudo without password (optional but recommended):
+   ```bash
+   sudo visudo
+   # Add line: yourusername ALL=(ALL) NOPASSWD: ALL
+   ```
+
+5. **Check terminal permissions:**
+   Ensure the terminal binary is executable:
+   ```bash
+   ls -l $(which alacritty)  # or your terminal
+   ```
+
+6. **Run with debug logging:**
+   ```bash
+   pacsea --verbose
+   # Look for terminal-related errors in ~/.config/pacsea/logs/pacsea.log
+   ```
+
+---
+
+### Package Installation Fails
+
+**Symptoms:**
+- Installation starts but fails mid-process
+- Dependency errors
+- Permission denied errors
+
+**Solutions:**
+
+1. **Check package database sync:**
+   ```bash
+   sudo pacman -Sy
+   ```
+
+2. **Verify disk space:**
+   ```bash
+   df -h
+   ```
+
+3. **Check for conflicting packages:**
+   ```bash
+   sudo pacman -Syu  # Update system first
+   ```
+
+4. **Review package dependencies:**
+   - Use the Preflight modal (if `skip_preflight = false` in `settings.conf`)
+   - Check for dependency conflicts before installing
+
+5. **For AUR packages:**
+   - Ensure `base-devel` group is installed:
+     ```bash
+     sudo pacman -S --needed base-devel
+     ```
+   - Check PKGBUILD for special requirements
+   - Review AUR comments for known issues
+
+6. **Run installation manually to see detailed errors:**
+   ```bash
+   # For official packages:
+   sudo pacman -S package-name
+   
+   # For AUR packages:
+   paru -S package-name  # or: yay -S package-name
+   ```
+
+---
+
+### Configuration Issues
+
+**Symptoms:**
+- Config changes don't take effect
+- Errors about unknown config keys
+- Theme/colors not applying
+
+**Solutions:**
+
+1. **Reload configuration:**
+   - **Theme (`theme.conf`)**: Press `Ctrl+R` in Pacsea to explicitly reload theme colors and styling
+   - **Settings (`settings.conf`)**: Changes take effect automatically — no reload needed (settings are read fresh from disk)
+   - **Keybinds (`keybinds.conf`)**: Changes take effect automatically — no reload needed (keybinds are read fresh from disk)
+
+2. **Check config file locations:**
+   ```bash
+   ls -la ~/.config/pacsea/
+   # Should show: settings.conf, theme.conf, keybinds.conf
+   ```
+
+3. **Validate config syntax:**
+   - Ensure `key = value` format (spaces around `=`)
+   - Check for typos in key names
+   - Verify color formats: `#RRGGBB` or `R,G,B` (0-255)
+
+4. **Reset to defaults:**
+   ```bash
+   # Backup current config
+   cp -r ~/.config/pacsea ~/.config/pacsea.backup
+   
+   # Remove config files (Pacsea will recreate defaults)
+   rm ~/.config/pacsea/settings.conf
+   rm ~/.config/pacsea/theme.conf
+   rm ~/.config/pacsea/keybinds.conf
+   
+   # Restart Pacsea
+   ```
+
+5. **Check config file permissions:**
+   ```bash
+   ls -l ~/.config/pacsea/*.conf
+   # Should be readable/writable by your user
+   ```
+
+---
+
+### Display/UI Issues
+
+**Symptoms:**
+- UI doesn't render correctly
+- Colors look wrong
+- Terminal size issues
+- Mouse clicks not working
+
+**Solutions:**
+
+1. **Check terminal size:**
+   ```bash
+   echo $COLUMNS $LINES
+   # Minimum recommended: 80x24
+   ```
+
+2. **Verify terminal supports required features:**
+   - True color support
+   - Mouse reporting
+   - Unicode characters
+
+3. **Test with different terminal:**
+   Try running Pacsea in a different terminal emulator to isolate the issue.
+
+4. **Check display server:**
+   ```bash
+   echo $XDG_SESSION_TYPE  # Should show: wayland or x11
+   ```
+
+5. **For Wayland-specific issues:**
+   - Ensure `wl-clipboard` is installed for clipboard features
+   - Some terminals may have limited mouse support
+
+6. **For X11-specific issues:**
+   - Ensure `xclip` is installed for clipboard features
+   - Verify X server is running: `echo $DISPLAY`
+
+---
+
+### Performance Issues
+
+**Symptoms:**
+- Slow search results
+- UI lag/freezing
+- High CPU/memory usage
+
+**Solutions:**
+
+1. **Clear cache:**
+   ```bash
+   pacsea --clear-cache
+   ```
+
+2. **Check system resources:**
+   ```bash
+   htop  # or: top
+   ```
+
+3. **Reduce search scope:**
+   - Use more specific search terms
+   - Filter by repository badges
+
+4. **Disable unnecessary features:**
+   Edit `~/.config/pacsea/settings.conf`:
+   ```ini
+   show_recent_pane = false
+   show_keybinds_footer = false
+   ```
+
+5. **Update package database:**
+   ```bash
+   sudo pacman -Sy
+   ```
+
+6. **Check network latency:**
+   ```bash
+   ping aur.archlinux.org
+   ```
+
+---
+
+### Security Scan Issues
+
+**Symptoms:**
+- Scans don't run
+- Scanner tools not found
+- VirusTotal API errors
+
+**Solutions:**
+
+1. **Install required scanner tools:**
+   Use the TUI Optional Deps modal (Options → Optional Deps) or install manually:
+   ```bash
+   sudo pacman -S clamav trivy semgrep-bin shellcheck
+   ```
+
+2. **Configure VirusTotal API key:**
+   - Open Optional Deps modal (Options → Optional Deps)
+   - Navigate to "Security: VirusTotal API"
+   - Press Enter to configure your API key
+   - Or edit `~/.config/pacsea/settings.conf`:
+     ```ini
+     virustotal_api_key = your-api-key-here
+     ```
+
+3. **Verify scanner tools are in PATH:**
+   ```bash
+   which clamscan trivy semgrep shellcheck
+   ```
+
+4. **Check scanner permissions:**
+   Some scanners may require specific permissions or database updates:
+   ```bash
+   sudo freshclam  # Update ClamAV database
+   ```
+
+---
+
+### Preflight Modal Issues
+
+**Symptoms:**
+- Preflight modal doesn't appear
+- Can't access security scans
+- Modal blocks UI unexpectedly
+
+**Solutions:**
+
+1. **Enable Preflight modal:**
+   Edit `~/.config/pacsea/settings.conf`:
+   ```ini
+   skip_preflight = false
+   ```
+   Changes to `skip_preflight` take effect automatically (settings are read fresh from disk). For theme changes, press `Ctrl+R` to reload.
+
+2. **Modal navigation:**
+   - Use Tab/Shift+Tab to navigate
+   - Press `S` to open Scan Configuration
+   - Press Enter to confirm actions
+   - Press Esc to cancel
+
+3. **If modal blocks UI:**
+   - This is intentional to prevent accidental actions
+   - Press Esc to close the modal
+   - Complete or cancel the current operation first
+
+---
+
+### System Update Dialog Issues
+
+**Symptoms:**
+- Mirror update fails
+- Wrong mirror tool used
+- Update commands don't execute
+
+**Solutions:**
+
+1. **Verify distro detection:**
+   Pacsea auto-detects your distribution. Check detection:
+   ```bash
+   cat /etc/os-release
+   ```
+
+2. **Install correct mirror tool:**
+   - **Arch**: `sudo pacman -S reflector`
+   - **Manjaro**: `sudo pacman -S pacman-mirrors`
+   - **EndeavourOS**: `sudo pacman -S eos-rankmirrors`
+   - **CachyOS**: `sudo pacman -S cachyos-rate-mirrors`
+
+3. **Configure mirror settings:**
+   Edit `~/.config/pacsea/settings.conf`:
+   ```ini
+   selected_countries = Switzerland, Germany, Austria
+   mirror_count = 20
+   ```
+
+4. **Test mirror tool manually:**
+   ```bash
+   # Arch
+   sudo reflector --country Switzerland --latest 20 --protocol https --sort rate --save /etc/pacman.d/mirrorlist
+   
+   # Manjaro
+   sudo pacman-mirrors --geoip
+   ```
+
+---
+
+## Getting Help
+
+If none of the above solutions resolve your issue:
+
+1. **Gather diagnostic information:**
+   ```bash
+   # Run with debug logging
+   pacsea --verbose > pacsea-output.txt 2>&1
+   
+   # Collect system information
+   echo "=== System Info ===" > diagnostic.txt
+   uname -a >> diagnostic.txt
+   cat /etc/os-release >> diagnostic.txt
+   pacsea --version >> diagnostic.txt
+   echo "=== Warnings and Errors ===" >> diagnostic.txt
+   grep -iE "(warn|error)" ~/.config/pacsea/logs/pacsea.log >> diagnostic.txt
+   echo "=== Last 100 Log Lines ===" >> diagnostic.txt
+   tail -100 ~/.config/pacsea/logs/pacsea.log >> diagnostic.txt
+   ```
+
+2. **Check existing issues:**
+   - [GitHub Issues](https://github.com/Firstp1ck/Pacsea/issues)
+   - [GitHub Discussions](https://github.com/Firstp1ck/Pacsea/discussions)
+
+3. **Create a new issue:**
+   - Include the diagnostic information gathered above
+   - Describe steps to reproduce
+   - Mention what you've already tried
+
+4. **For security issues:**
+   - Email: firstpick1992@proton.me
+   - Subject: "[Pacsea Security]"
+   - See [SECURITY.md](https://github.com/Firstp1ck/Pacsea/blob/main/SECURITY.md) for details
+
+---
+
+## Quick Reference: Debug Commands
+
+```bash
+# Enable debug logging
+pacsea --verbose
+
+# View live log output
+tail -f ~/.config/pacsea/logs/pacsea.log
+
+# Extract warnings and errors from logs
+grep -iE "(warn|error)" ~/.config/pacsea/logs/pacsea.log
+
+# Extract warnings/errors from recent logs only
+tail -1000 ~/.config/pacsea/logs/pacsea.log | grep -iE "(warn|error)"
+
+# Save warnings/errors to file
+grep -iE "(warn|error)" ~/.config/pacsea/logs/pacsea.log > pacsea-errors-warnings.txt
+
+# Clear cache
+pacsea --clear-cache
+
+# Check version
+pacsea --version
+
+# Test AUR connectivity
+curl -I https://aur.archlinux.org
+
+# Test terminal
+which alacritty kitty xterm gnome-terminal
+
+# Test sudo
+sudo -v
+
+# Check config files
+ls -la ~/.config/pacsea/
+cat ~/.config/pacsea/settings.conf
+```
+

@@ -1,0 +1,330 @@
+# Keyboard Shortcuts
+
+Quick reference guide for all Pacsea keyboard shortcuts, organized by context and mode.
+
+## Quick Reference
+
+| Action | Shortcut |
+|--------|----------|
+| **Help** | `F1` or `?` |
+| **Reload theme** | `Ctrl+R` |
+| **Exit** | `Ctrl+Q` |
+| **Toggle PKGBUILD** | `Ctrl+X` |
+| **Switch panes** | `Tab`, `←`, `→` |
+| **Change sort** | `Shift+Tab` |
+| **Add to queue** | `Space` |
+| **Install/Confirm** | `Enter` |
+
+---
+
+## Global Shortcuts
+
+These shortcuts work from anywhere in the application.
+
+| Shortcut | Action |
+|----------|--------|
+| `F1` or `?` | Open help overlay |
+| `Ctrl+R` | Reload theme configuration |
+| `Ctrl+Q` | Exit Pacsea |
+| `Ctrl+X` | Toggle PKGBUILD viewer |
+| `Tab` | Switch to next pane |
+| `Shift+Tab` | Change sorting mode (Best matches → AUR popularity → Alphabetical) |
+| `←` | Move focus to left pane |
+| `→` | Move focus to right pane |
+
+---
+
+## Search Pane
+
+The search pane has two modes: **Insert mode** (default, for typing) and **Normal mode** (Vim-like navigation).
+
+### Insert Mode (Default)
+
+**Navigation:**
+| Shortcut | Action |
+|----------|--------|
+| `↑` | Move selection up |
+| `↓` | Move selection down |
+| `PgUp` | Page up |
+| `PgDn` | Page down |
+
+**Actions:**
+| Shortcut | Action |
+|----------|--------|
+| `Space` | Add selected package to Install list |
+| `Enter` | Install selected package (or confirm Install list if focused) |
+
+**Text editing:**
+| Shortcut | Action |
+|----------|--------|
+| `←` | Move cursor left |
+| `→` | Move cursor right |
+| `Backspace` | Delete character before cursor |
+
+**Mode switching:**
+| Shortcut | Action |
+|----------|--------|
+| `Esc` | Switch to Normal mode |
+| `i` | Switch to Insert mode (from Normal mode) |
+
+### Normal Mode (Vim-like)
+
+Enter Normal mode by pressing `Esc` in the search pane. This mode provides efficient navigation and editing without using arrow keys.
+
+**Navigation:**
+| Shortcut | Action |
+|----------|--------|
+| `j` | Move selection down |
+| `k` | Move selection up |
+| `h` | Extend selection left |
+| `l` | Extend selection right |
+
+**Editing:**
+| Shortcut | Action |
+|----------|--------|
+| `d` | Delete selected text |
+| `Shift+Del` | Clear entire search field |
+
+**Menu toggles:**
+| Shortcut | Action |
+|----------|--------|
+| `Shift+C` | Toggle Config menu |
+| `Shift+O` | Toggle Options menu |
+| `Shift+P` | Toggle Panels menu |
+
+**Other actions:**
+| Shortcut | Action |
+|----------|--------|
+| `Shift+S` | Open Arch status page in browser |
+| `Shift+I` | Import packages list into Install list |
+| `Shift+E` | Export current Install list to file |
+
+**Mode switching:**
+| Shortcut | Action |
+|----------|--------|
+| `i` | Switch to Insert mode |
+| `Esc` | Stay in Normal mode (defocuses if needed) |
+
+---
+
+## Recent Pane
+
+| Shortcut | Action |
+|----------|--------|
+| `j` or `↓` | Move selection down |
+| `k` or `↑` | Move selection up |
+| `Enter` | Use selected query (loads into search) |
+| `Space` | Add first match from selected query to Install list |
+| `d` or `Del` | Remove selected query from Recent list |
+| `/` | Start find/search within Recent pane |
+| `Esc` | Return focus to Search pane |
+| `→` | Move focus to Install pane |
+
+**Find mode (after pressing `/`):**
+| Shortcut | Action |
+|----------|--------|
+| `Enter` | Go to next match |
+| `Esc` | Cancel find mode |
+
+---
+
+## Install Pane
+
+| Shortcut | Action |
+|----------|--------|
+| `j` or `↓` | Move selection down |
+| `k` or `↑` | Move selection up |
+| `Enter` | Confirm installation of all queued packages |
+| `d` or `Del` | Remove selected package from Install list |
+| `Shift+Del` | Clear entire Install list |
+| `/` | Start find/search within Install pane |
+| `Esc` | Return focus to Search pane |
+| `←` | Move focus to Recent pane |
+
+**Find mode (after pressing `/`):**
+| Shortcut | Action |
+|----------|--------|
+| `Enter` | Go to next match |
+| `Esc` | Cancel find mode |
+
+---
+
+## News Dialog
+
+| Shortcut | Action |
+|----------|--------|
+| `↑` / `↓` | Navigate news items |
+| `Enter` | Open selected news item in browser |
+| `r` | Mark selected item as read |
+| `Ctrl+R` | Mark all items as read |
+| `Esc` | Close news dialog |
+
+---
+
+## PKGBUILD Viewer
+
+| Shortcut | Action |
+|----------|--------|
+| `Ctrl+X` | Toggle PKGBUILD viewer |
+| `Esc` | Close PKGBUILD viewer |
+| Mouse wheel | Scroll PKGBUILD content |
+| Click "Copy PKGBUILD" | Copy PKGBUILD to clipboard (requires `wl-clipboard` or `xclip`) |
+
+---
+
+## Preflight Modal
+
+When installing AUR packages, the Preflight modal allows you to review dependencies and run security scans.
+
+| Shortcut | Action |
+|----------|--------|
+| `↑` / `↓` | Navigate options |
+| `Space` | Toggle selected option |
+| `S` | Open Scan Configuration modal |
+| `Enter` | Confirm and proceed with installation |
+| `Esc` | Cancel and return to main view |
+
+---
+
+## Scan Configuration Modal
+
+| Shortcut | Action |
+|----------|--------|
+| `↑` / `↓` | Navigate scanners |
+| `Space` | Toggle scanner on/off |
+| `Enter` | Run selected scans |
+| `Esc` | Cancel and return to Preflight modal |
+
+---
+
+## System Update Dialog
+
+| Shortcut | Action |
+|----------|--------|
+| `↑` / `↓` | Navigate update options |
+| `Space` | Toggle selected option |
+| `Enter` | Execute selected actions |
+| `Esc` | Cancel and return to main view |
+
+---
+
+## Normal Mode vs Insert Mode
+
+Pacsea's search pane supports two modes for efficient navigation:
+
+### Insert Mode (Default)
+- **Purpose**: Type search queries
+- **Enter**: Press `Esc` to switch to Normal mode
+- **Best for**: Typing new searches
+
+### Normal Mode (Vim-like)
+- **Purpose**: Navigate and edit without arrow keys
+- **Enter**: Press `Esc` in Insert mode
+- **Best for**: Quick navigation, text selection, and menu access
+- **Key features**:
+  - `j`/`k` for up/down navigation
+  - `h`/`l` for left/right selection
+  - `d` to delete selected text
+  - `Shift+[C/O/P]` for quick menu access
+  - `Shift+[S/I/E]` for advanced actions
+
+**Tip**: If you're familiar with Vim, Normal mode will feel natural. If not, you can use Insert mode exclusively with arrow keys.
+
+---
+
+## Tips for Efficient Navigation
+
+### 1. **Use Normal Mode for Speed**
+- Switch to Normal mode (`Esc`) for quick navigation
+- Use `j`/`k` instead of arrow keys for faster movement
+- Combine `h`/`l` with `d` for quick text deletion
+
+### 2. **Pane Navigation**
+- `Tab` cycles through panes (Search → Recent → Install → Search)
+- `←`/`→` move directly to adjacent panes
+- Use `Esc` to quickly return focus to Search pane
+
+### 3. **Quick Actions**
+- `Space` + `Enter` = Quick install (add to queue, then confirm)
+- `Shift+Tab` = Cycle sorting modes without opening menus
+- `Ctrl+X` = Quick PKGBUILD preview toggle
+
+### 4. **Find Mode**
+- Press `/` in Recent or Install panes to search within lists
+- Useful for long lists of packages or search history
+
+### 5. **Menu Shortcuts (Normal Mode)**
+- `Shift+C` = Config menu (sorting, layout)
+- `Shift+O` = Options menu (system update, news, optional deps)
+- `Shift+P` = Panels menu (show/hide panes)
+
+### 6. **Batch Operations**
+- `Shift+I` = Import packages from file
+- `Shift+E` = Export Install list to file
+- `Shift+Del` = Clear entire Install list
+
+### 7. **Keyboard-First Workflow**
+1. Start typing (Insert mode)
+2. Press `Esc` to enter Normal mode
+3. Use `j`/`k` to navigate results
+4. Press `Space` to queue packages
+5. Press `Tab` to switch to Install pane
+6. Press `Enter` to confirm installation
+
+---
+
+## Customizing Shortcuts
+
+All keyboard shortcuts can be customized in `~/.config/pacsea/keybinds.conf`.
+
+**Example:**
+```ini
+# Change help shortcut to F2
+keybind_help = F2
+
+# Change pane switching to Ctrl+Arrow
+keybind_pane_left = CTRL+Left
+keybind_pane_right = CTRL+Right
+```
+
+See [Configuration.md](Configuration) for details on customizing keybinds.
+
+---
+
+## Common Patterns
+
+### Quick Package Install
+```
+1. Type package name
+2. ↓ to select
+3. Space to queue
+4. Tab to Install pane
+5. Enter to confirm
+```
+
+### Review Before Installing
+```
+1. Queue packages with Space
+2. Tab to Install pane
+3. Review queued items
+4. Remove unwanted with d
+5. Enter to confirm
+```
+
+### Normal Mode Workflow
+```
+1. Esc (enter Normal mode)
+2. j/k to navigate
+3. Space to queue
+4. Shift+E to export list
+5. Enter to install
+```
+
+---
+
+## See Also
+
+- [Configuration Guide](Configuration) — Customize shortcuts and settings
+- [How to Use Pacsea](How-to-use-Pacsea) — Detailed usage guide
+- [Troubleshooting](Troubleshooting) — Common issues and solutions
+

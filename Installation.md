@@ -4,7 +4,8 @@ Comprehensive installation options for Pacsea on Arch Linux (and derivatives): p
 ### Prerequisites
 - Arch Linux (or derivative) with `pacman`
 - Network access for AUR/Arch endpoints
-- Optional but recommended: a terminal emulator such as `alacritty`, `kitty`, `xterm`, `gnome-terminal`, `konsole`, `xfce4-terminal`, `tilix`, or `mate-terminal` (Pacsea will try these in order, then fall back to `bash`)
+- **Terminal emulator** (required for install/update operations): Pacsea tries these terminals in order: `alacritty`, `kitty`, `ghostty`, `xterm`, `gnome-terminal`, `konsole`, `xfce4-terminal`, `tilix`, `mate-terminal`. If none are found, Pacsea attempts to execute commands directly via `bash`, but this may not work properly if you're not already in a terminal environment. **It's recommended to install at least one terminal emulator.**
+- For clipboard support: `wl-clipboard` (Wayland) or `xclip` (X11)
 
 ### AUR helpers
 
@@ -68,14 +69,34 @@ cargo build --release
 # Dev mode: cargo run
 ```
 
-### Wayland/X11 clipboard support
+### Optional dependencies
 
-The PKGBUILD viewer includes a “Check Package Build” button that copies the PKGBUILD to your clipboard with a configurable safety suffix.
+Pacsea includes a TUI Optional Deps modal (Options → Optional Deps) that helps you install and verify recommended helper tools:
 
+**Clipboard support** (for PKGBUILD copy):
 - Wayland: install `wl-clipboard` (provides `wl-copy`)
 - X11: install `xclip`
 
-If neither is installed, Pacsea will show a non-fatal notice instead of copying.
+**Security scanning tools** (for AUR package security scans):
+- `clamav` — malware scanning
+- `trivy` — vulnerability scanning
+- `semgrep-bin` — static analysis checks
+- `shellcheck` — lint shell scripts
+- VirusTotal API key (configured via Optional Deps modal)
+
+**Mirror management** (for system updates):
+- `reflector` — Arch mirror management
+- `pacman-mirrors` — Manjaro mirrorlist
+- `eos-rankmirrors` — EndeavourOS mirror ranking
+- `cachyos-rate-mirrors` — CachyOS mirror rating
+
+**Other tools**:
+- AUR helpers: `paru` or `yay`
+- Editors: `neovim`, `vim`, `helix`, `emacs`, `nano`
+- Clipboard managers: `klipper` (KDE/X11)
+- Package downgrade: `downgrade`
+
+If clipboard tools are not installed, Pacsea will show a non-fatal notice instead of copying.
 
 ### Verify and first run
 
@@ -94,8 +115,11 @@ pacsea --dry-run  # AUR installs; no installs are performed
 ```
 
 Config initialization:
-- On first run, Pacsea creates `$XDG_CONFIG_HOME/pacsea/pacsea.conf` (fallback `~/.config/pacsea/pacsea.conf`).
-- During development, a repo `config/pacsea.conf` takes precedence.
+- On first run, Pacsea creates three config files in `$XDG_CONFIG_HOME/pacsea/` (fallback `~/.config/pacsea/`):
+  - `settings.conf` — app behavior (layout, defaults, visibility, scans, news, etc.)
+  - `theme.conf` — colors and styling
+  - `keybinds.conf` — keyboard shortcuts for all actions
+- During development, repo `config/` files take precedence.
 
 ### Uninstall
 
