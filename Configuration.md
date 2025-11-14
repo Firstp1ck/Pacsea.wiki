@@ -50,7 +50,7 @@ The loader reports precise issues with line numbers and suggestions:
 - `show_recent_pane`, `show_install_pane`, `show_keybinds_footer` — pane/footer visibility
 
 **Preflight modal**:
-- `skip_preflight` — `true`/`false`; when `true`, bypasses the Preflight confirmation modal and executes install/remove/downgrade actions immediately (default: `true`)
+- `skip_preflight` — `true`/`false`; when `true`, bypasses the Preflight confirmation modal and executes install/remove/downgrade actions immediately (default: `false`)
 
 **Clipboard**:
 - `clipboard_suffix` — text appended when copying PKGBUILD from the viewer
@@ -160,6 +160,7 @@ keybind_recent_use = Enter
 keybind_recent_add = Space
 keybind_recent_remove = d
 keybind_recent_remove = Del
+keybind_recent_clear = Shift+Del
 
 # RECENT — Find/Focus
 keybind_recent_find = /
