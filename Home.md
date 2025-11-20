@@ -14,7 +14,8 @@ Fast TUI for searching, inspecting, and queueing pacman/AUR packages on Arch Lin
 - **Helpful tools**: System update dialog with distro-aware mirror management and Arch News popup
 - **TUI Optional Deps**: Install and verify recommended helper tools directly from a dedicated view with environment-aware defaults
 - **Preflight modal**: Inspect dependencies, files, config conflicts, and optionally run AUR security scans before installs/removals
-- **Multi-language support**: Available locales include en-US, de-DE (more coming soon)
+- **CLI Commands**: Manage packages from the command line without launching the TUI (search, install, remove, update, list, news, clear cache)
+- **Multi-language support**: Available locales include en-US, de-DE, hu-HU (more coming soon)
 
 ### Installation
 - **Stable (prebuilt)**: `paru -S pacsea-bin` or `yay -S pacsea-bin`
@@ -29,13 +30,18 @@ cargo run
 
 ### Quick start
 ```bash
-pacsea                 # AUR installs
+pacsea                 # Launch TUI
 # Or use dry-run mode (no changes)
 pacsea --dry-run
+# Or use CLI commands (no TUI)
+pacsea -s <query>      # Search packages
+pacsea -i <package>    # Install packages
+pacsea -u              # System update
 ```
-- Type to search, ↑/↓ to navigate, Space to queue, Enter to install
+- **TUI mode**: Type to search, ↑/↓ to navigate, Space to queue, Enter to install
 - Press F1 or ? for the in‑app help and keybindings
 - **For AUR packages**: Press S in the confirm dialog to scan before installing
+- **CLI mode**: Use command-line flags to manage packages without the TUI (see [How to use Pacsea](How-to-use-Pacsea#cli-commands))
 
 ### Links
 - Repository: [Pacsea](https://github.com/Firstp1ck/Pacsea)

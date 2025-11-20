@@ -205,4 +205,67 @@ Details & PKGBUILD:
 - Show/Hide PKGBUILD: Mouse left‑click on label or `CTRL+X`; Esc closes
 - Copy PKGBUILD: Click "Copy PKGBUILD" button (requires `wl-clipboard` on Wayland or `xclip` on X11)
 
-For a complete, always‑current keybindings table, see the README’s Keybindings section.
+For a complete, always‑current keybindings table, see the README's Keybindings section.
+
+---
+
+## CLI Commands
+
+Pacsea supports powerful command-line operations, allowing you to manage packages without launching the TUI.
+
+### Search packages
+```bash
+pacsea -s <query>          # or: pacsea --search <query>
+```
+Searches for packages in both official repositories and AUR, then exits.
+
+### Install packages
+```bash
+pacsea -i <package1> <package2>          # or: pacsea --install <package1> <package2>
+pacsea -I <filename.txt>                 # Install from file (supports comments with #)
+```
+Installs packages directly from the command line. Supports both official and AUR packages. The `-I` flag reads package names from a file (one per line, comments with `#` are ignored).
+
+### Remove packages
+```bash
+pacsea -r <package1> <package2>          # or: pacsea --remove <package1> <package2>
+```
+Removes packages with a confirmation prompt. After removal, shows any remaining config directories in `$HOME` and `$HOME/.config`.
+
+### System update
+```bash
+pacsea -u          # or: pacsea --update
+```
+Updates both official packages (`sudo pacman -Syyu`) and AUR packages (via `paru` or `yay`). Results are logged to `~/.config/pacsea/logs/update.log`.
+
+### List installed packages
+```bash
+pacsea -l                    # Explicitly installed (default)
+pacsea -l --exp              # Explicitly installed
+pacsea -l --imp              # Implicitly installed
+pacsea -l --all              # All installed packages
+```
+Lists installed packages to stdout, one per line.
+
+### Arch News
+```bash
+pacsea -n                    # All news (default)
+pacsea -n --unread           # Unread news only
+pacsea -n --read             # Read news only
+pacsea -n --all              # All news
+```
+Displays Arch Linux news items with date, title, and URL. Outputs a link to the website at the end.
+
+### Clear cache
+```bash
+pacsea --clear-cache
+```
+Removes all cache files (dependencies, files, services, sandbox, details) and exits.
+
+### Getting help
+For a complete list of all available options and flags, run:
+```bash
+pacsea --help
+```
+
+> **Note**: All CLI commands exit after completion and don't launch the TUI interface.
