@@ -236,7 +236,7 @@ Removes packages with a confirmation prompt. After removal, shows any remaining 
 ```bash
 pacsea -u          # or: pacsea --update
 ```
-Updates both official packages (`sudo pacman -Syyu`) and AUR packages (via `paru` or `yay`). Results are logged to `~/.config/pacsea/logs/update.log`.
+Updates both official packages (`sudo pacman -Syu`) and AUR packages (via `paru` or `yay`). Results are logged to `~/.config/pacsea/logs/update.log`.
 
 ### List installed packages
 ```bash
