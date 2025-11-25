@@ -9,11 +9,12 @@ Fast TUI for searching, inspecting, and queueing pacman/AUR packages on Arch Lin
 - **Always‑visible details**: Open package links with a click
 - **PKGBUILD preview**: Toggle viewer; copy PKGBUILD with one click
 - **Persistent lists**: Recent searches and Install list are saved
-- **Installed‑only mode**: Review and remove installed packages safely
-- **Distro-aware updates**: Automatic detection and use of appropriate mirror tools for Manjaro, EndeavourOS, CachyOS, and standard Arch
+- **Installed‑only mode**: Review and remove installed packages safely (configurable filter mode: leaf only or all explicit)
+- **Package downgrade**: Downgrade installed packages to previous versions using the `downgrade` tool
+- **Distro-aware updates**: Automatic detection and use of appropriate mirror tools for Manjaro, EndeavourOS, CachyOS, Artix, and standard Arch
 - **Helpful tools**: System update dialog with distro-aware mirror management and Arch News popup
 - **TUI Optional Deps**: Install and verify recommended helper tools directly from a dedicated view with environment-aware defaults
-- **Preflight modal**: Inspect dependencies, files, config conflicts, and optionally run AUR security scans before installs/removals
+- **Preflight modal**: Inspect dependencies, files, config conflicts, and optionally run AUR security scans before installs/removals. For Remove actions, review reverse dependencies and affected services
 - **CLI Commands**: Manage packages from the command line without launching the TUI (search, install, remove, update, list, news, clear cache)
 - **Multi-language support**: Available locales include en-US, de-DE, hu-HU (more coming soon)
 
@@ -48,6 +49,11 @@ pacsea -u              # System update
 - README (full docs): [Overview, usage, config, keybindings](https://github.com/Firstp1ck/Pacsea#readme)
 - AUR: [`pacsea-bin`](https://aur.archlinux.org/packages/pacsea-bin) · [`pacsea-git`](https://aur.archlinux.org/packages/pacsea-git)
 - Roadmap vote: [Feature discussion](https://github.com/Firstp1ck/Pacsea/discussions/11)
+
+**Documentation:**
+- [Installation](Installation) — Installation and prerequisites
+- [How to use Pacsea](How-to-use-Pacsea) — Usage guide and workflows
+- [Configuration](Configuration) — Configuration settings and customization
 - [Keyboard Shortcuts](Keyboard-Shortcuts) — Quick reference for all shortcuts
-- [Troubleshooting Guide](Troubleshooting) — Common issues and solutions
+- [Troubleshooting](Troubleshooting) — Common issues and solutions
 - License: MIT

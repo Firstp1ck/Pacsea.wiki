@@ -94,7 +94,7 @@ Pacsea includes a TUI Optional Deps modal (Options → Optional Deps) that helps
 - AUR helpers: `paru` or `yay`
 - Editors: `neovim`, `vim`, `helix`, `emacs`, `nano`
 - Clipboard managers: `klipper` (KDE/X11)
-- Package downgrade: `downgrade`
+- Package downgrade: `downgrade` — allows downgrading installed packages to previous versions (see [How to use Pacsea](How-to-use-Pacsea#package-downgrade) for details)
 
 If clipboard tools are not installed, Pacsea will show a non-fatal notice instead of copying.
 
@@ -114,12 +114,15 @@ pacsea --dry-run  # AUR installs; no installs are performed
 # or: ./target/release/Pacsea --dry-run
 ```
 
+For usage instructions and getting started, see [How to use Pacsea](How-to-use-Pacsea). If you encounter issues, check the [Troubleshooting](Troubleshooting) guide.
+
 Config initialization:
 - On first run, Pacsea creates three config files in `$XDG_CONFIG_HOME/pacsea/` (fallback `~/.config/pacsea/`):
   - `settings.conf` — app behavior (layout, defaults, visibility, scans, news, etc.)
   - `theme.conf` — colors and styling
   - `keybinds.conf` — keyboard shortcuts for all actions
 - During development, repo `config/` files take precedence.
+- For complete configuration documentation, see [Configuration](Configuration).
 
 ### Uninstall
 

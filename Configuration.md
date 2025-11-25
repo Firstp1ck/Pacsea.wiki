@@ -1,6 +1,8 @@
 
 Configure Pacsea's theme, layout, behavior, and keybindings through three separate configuration files. This page documents locations, precedence, live‑reload, diagnostics, keys, and examples.
 
+For usage examples and workflows, see [How to use Pacsea](How-to-use-Pacsea). For keyboard shortcuts, see [Keyboard Shortcuts](Keyboard-Shortcuts).
+
 ### Locations and precedence
 - Primary config directory: `$XDG_CONFIG_HOME/pacsea/` (fallback: `~/.config/pacsea/`)
 - Three config files:
@@ -18,18 +20,17 @@ Configure Pacsea's theme, layout, behavior, and keybindings through three separa
 
 ### Live reload
 
-**Theme reload (`theme.conf`):**
-- Press `Ctrl+R` to explicitly reload `theme.conf` at runtime
-- Theme colors and styling are cached in memory, so changes require an explicit reload
-- A toast message confirms when the theme is reloaded successfully
+**Configuration reload (`Ctrl+R`):**
+- Press `Ctrl+R` to explicitly reload configuration at runtime
+- Reloads `theme.conf` (colors and styling are cached in memory)
+- Reloads `settings.conf` (including `locale`, `installed_packages_mode`, etc.)
+- A toast message confirms when the configuration is reloaded successfully
+- If `installed_packages_mode` changed, the cache is automatically refreshed and results update without restart
 
-**Settings and keybinds (`settings.conf`, `keybinds.conf`):**
-- These files are **not cached** — they're read fresh from disk every time they're accessed
-- Changes to `settings.conf` (including `preferred_terminal`, `locale`, `skip_preflight`, etc.) take effect automatically on the next access
+**Keybinds (`keybinds.conf`):**
+- Keybinds are **not cached** — they're read fresh from disk every time they're accessed
 - Changes to `keybinds.conf` take effect automatically on the next access
 - No explicit reload needed — they're always up-to-date
-
-**Note:** While `Ctrl+R` explicitly reloads `theme.conf`, settings and keybinds are always fresh because they're read from disk whenever `settings()` is called during normal operation. The toast message only mentions theme reload since that's the only cached config file.
 
 ### Validation and diagnostics
 The loader reports precise issues with line numbers and suggestions:
@@ -48,9 +49,13 @@ The loader reports precise issues with line numbers and suggestions:
 - `app_dry_run_default` — `true`/`false`; default dry‑run behavior at startup
 - `sort_mode` — `alphabetical` | `aur_popularity` | `best_matches`
 - `show_recent_pane`, `show_install_pane`, `show_keybinds_footer` — pane/footer visibility
+- `search_startup_mode` — `true`/`false`; when `true`, starts in normal mode (default: `false`, starts in insert mode)
+- `fuzzy_search` — `true`/`false`; enable fuzzy search mode by default on startup (default: `false`)
+- `updates_refresh_interval` — refresh interval in seconds for checkupdates and AUR helper checks (default: 30)
 
 **Preflight modal**:
 - `skip_preflight` — `true`/`false`; when `true`, bypasses the Preflight confirmation modal and executes install/remove/downgrade actions immediately (default: `false`)
+- For detailed information about the Preflight modal and how to use it, see [How to use Pacsea](How-to-use-Pacsea#security-scans-for-aur-packages)
 
 **Clipboard**:
 - `clipboard_suffix` — text appended when copying PKGBUILD from the viewer
@@ -77,12 +82,19 @@ The loader reports precise issues with line numbers and suggestions:
 
 **Terminal**:
 - `preferred_terminal` — preferred terminal emulator binary (optional, e.g., `alacritty`, `kitty`)
+- For terminal requirements and installation, see [Installation](Installation#prerequisites)
 
 **Package selection marker**:
 - `package_marker` — visual marker style: `full_line` | `front` | `end` (default: `front`)
 
 **Language / Locale**:
-- `locale` — locale code for translations (e.g., `en-US`, `de-DE`). Leave empty to auto-detect from system locale. Available locales: `en-US`, `de-DE` (more coming soon)
+- `locale` — locale code for translations (e.g., `en-US`, `de-DE`). Leave empty to auto-detect from system locale. Available locales: `en-US`, `de-DE`, `hu-HU` (more coming soon)
+
+**Installed packages filter mode**:
+- `installed_packages_mode` — filter mode for installed packages display. Allowed values: `leaf` | `all`
+  - `leaf` (default): Show only leaf packages (explicitly installed, nothing depends on them). This is safer for removal as it avoids breaking dependencies.
+  - `all`: Show all explicitly installed packages (including those other packages depend on, e.g., `git`, `python`, `wget`).
+  - Changing this setting and reloading config (`Ctrl+R`) automatically refreshes the cache and updates results without restart.
 
 ### Sorting persistence
 When you change sorting from the UI, Pacsea persists `sort_mode` back to `settings.conf`, preserving comments.
@@ -91,6 +103,8 @@ When you change sorting from the UI, Pacsea persists `sort_mode` back to `settin
 Toggling the Recent/Install panes or the Keybinds footer from the UI persists `show_recent_pane`, `show_install_pane`, `show_keybinds_footer` to `settings.conf`.
 
 ### Keybindings (`keybinds.conf`)
+
+For a complete reference of all keyboard shortcuts and their usage, see the [Keyboard Shortcuts](Keyboard-Shortcuts) wiki page.
 
 Format examples:
 ```ini

@@ -23,6 +23,13 @@ Tips:
 - Debounced typing keeps search snappy.
 - Prefetching: details for the first few results are prefetched to reduce latency in the Package Info pane.
 
+**Fuzzy search mode**:
+- Press `CTRL+F` to toggle fuzzy search mode (fzf-style matching). See [Keyboard Shortcuts](Keyboard-Shortcuts#global-shortcuts) for all shortcuts.
+- Fuzzy search allows finding packages even when you don't know the exact name
+- Toggle back to normal substring search with `CTRL+F` again
+- The current search mode is indicated in the UI
+- Configure fuzzy search to be enabled by default via `fuzzy_search = true` in `settings.conf` (see [Configuration](Configuration#behavior))
+
 Sorting and filters:
 - Click “Sort ▾” in the Results title to switch between Best matches (relevance), AUR popularity, or Alphabetical (Pacman‑first).
 - Toggle repo visibility by clicking badges: [AUR], [core], [extra], [multilib], [EOS].
@@ -45,10 +52,9 @@ Review the queue:
 
 Install behavior:
 - Press Enter in the Install pane to confirm installing all queued packages.
-- **Preflight modal**: By default, Pacsea shows a Preflight confirmation modal (unless `skip_preflight = true` in `settings.conf`). This allows you to:
-  - Inspect dependencies and files that will be installed/removed
-  - Review config conflicts
-  - **For AUR packages**: Press S to run security scans before installing
+- **Preflight modal**: By default, Pacsea shows a Preflight confirmation modal (unless `skip_preflight = true` in `settings.conf`). See [Configuration](Configuration#preflight-modal) for details. This allows you to:
+  - **For Install actions**: Inspect dependencies and files that will be installed, review config conflicts, and for AUR packages, press S to run security scans before installing
+  - **For Remove actions**: Inspect reverse dependencies (packages that depend on what you're removing), affected services, and files that will be removed
 - If any AUR package is present, Pacsea installs the whole queue via your AUR helper (prefers `paru`, falls back to `yay`).
 - Otherwise, official packages are installed with `sudo pacman -S --needed --noconfirm`.
 - In `--dry-run`, Pacsea prints the exact commands instead of making changes.
@@ -61,13 +67,36 @@ Install logging:
 ## Installed‑only and removal
 
 Enable installed‑only mode:
-- Options → “List installed packages”. The Results switch to installed packages only and the right pane becomes the Remove list.
+- Options → "List installed packages". The Results switch to installed packages only and the right pane becomes the Remove/Downgrade list.
+
+**Installed packages filter mode**:
+- By default, only "leaf" packages are shown (explicitly installed with no dependents). This is safer for removal.
+- To show all explicitly installed packages (including those with dependents), configure `installed_packages_mode = all` in `settings.conf` and reload config (`Ctrl+R`). See [Configuration](Configuration#installed-packages-filter-mode) for details.
 
 Queue removals:
 - Space adds the selected package to the Remove list. Enter in the Remove list opens a confirmation dialog.
 
 Safety:
 - Core packages show a prominent warning. `--dry-run` prints the planned command instead of executing it.
+- The Preflight modal for Remove actions shows reverse dependencies (packages that depend on what you're removing) and affected services.
+
+## Package downgrade
+
+Pacsea supports downgrading installed packages to previous versions using the `downgrade` tool.
+
+**Prerequisites**:
+- Install the `downgrade` tool:
+  - Via Optional Deps modal: Options → Optional Deps → Navigate to "Downgrade-Tool" → Press Enter
+  - Or manually: `sudo pacman -S downgrade`
+
+**Using downgrade**:
+1. Enable installed‑only mode: Options → "List installed packages"
+2. Navigate to the Downgrade list in the right pane
+3. Add packages to downgrade: Space adds the selected package to the Downgrade list
+4. Execute downgrade: Enter in the Downgrade list opens the `downgrade` tool in a terminal
+5. Follow the `downgrade` tool prompts to select the version to downgrade to
+
+**Note**: The downgrade operation respects the `skip_preflight` setting. If `skip_preflight = false`, you'll see the Preflight modal before the downgrade tool opens. See [Configuration](Configuration#preflight-modal) for details.
 
 ---
 
@@ -84,7 +113,7 @@ Pacsea includes a comprehensive security scanning workflow for AUR packages:
 - **Custom patterns**: Suspicious pattern scanning
 - **aur-sleuth**: LLM-based audit tool
 
-**How to use**:
+**How to use (Install actions)**:
 1. Queue AUR packages for installation
 2. Press Enter to open the Preflight confirmation dialog
 3. Press **S** to open the Scan Configuration modal
@@ -99,7 +128,15 @@ Pacsea includes a comprehensive security scanning workflow for AUR packages:
    - Custom pattern matches
    - aur-sleuth audit results
 
-**VirusTotal API Setup**: Configure your VirusTotal API key directly from the Optional Deps modal. Press Enter on the "Security: VirusTotal API" entry to open the API key page, then paste and save your key.
+**How to use (Remove actions)**:
+1. Add packages to the Remove list
+2. Press Enter to open the Preflight confirmation dialog
+3. Review reverse dependencies (packages that depend on what you're removing)
+4. Review affected services that will be impacted
+5. Review files that will be removed
+6. Meta-packages (like `base`) show warnings when they have no reverse dependencies, as removal may affect system state
+
+**VirusTotal API Setup**: Configure your VirusTotal API key directly from the Optional Deps modal. Press Enter on the "Security: VirusTotal API" entry to open the API key page, then paste and save your key. Alternatively, you can set `virustotal_api_key` in `settings.conf` (see [Configuration](Configuration#virustotal)).
 
 ## TUI Optional Deps
 
@@ -147,17 +184,33 @@ Package Info shows:
 - Maintainer and metadata for AUR packages
 
 PKGBUILD preview:
-- Click “Show PKGBUILD” to open an inline preview. Use the mouse wheel to scroll; press Esc to close.
+- Click "Show PKGBUILD" to open an inline preview. Use the mouse wheel to scroll; press Esc to close.
 - AUR: `https://aur.archlinux.org/cgit/aur.git/plain/PKGBUILD?h=<name>`
 - Official: Arch GitLab raw `PKGBUILD` (tries `main`, falls back to `master`)
 
 Clipboard helper:
-- Click “Check Package Build” to copy the PKGBUILD plus a configurable suffix reminding to review build scripts.
+- Click "Copy PKGBUILD" to copy the PKGBUILD to your clipboard
+- Requires `wl-clipboard` (Wayland) or `xclip` (X11) to be installed
+- The copied PKGBUILD includes a suffix configured in `settings.conf` (`clipboard_suffix`)
+- This suffix serves as a reminder to review build scripts for suspicious activities
+- Configure the suffix in `~/.config/pacsea/settings.conf`:
+  ```ini
+  clipboard_suffix = Check PKGBUILD and source for suspicious and malicious activities
+  ```
 
 ---
 
-## News and status indicators
+## Package updates and news
 
+### Updates available
+- A button at the top of the interface shows how many packages have updates available
+- Click the button to view a detailed list of all available updates, showing both current and new versions for each package
+- The update list includes both official repository packages and AUR packages
+- Press Enter on an update to open the Preflight modal for that package (respects `skip_preflight` setting)
+- Updates are automatically checked in the background every 30 seconds (configurable via `updates_refresh_interval` in `settings.conf` - see [Configuration](Configuration#behavior))
+- The updates list refreshes automatically after package installation
+
+### News and status indicators
 - Options → "Arch Linux News" shows the latest items. Titles with "critical" or "require(s) manual intervention" are highlighted; Enter opens the link.
 - **News actions**: Press `r` to mark an item as read, `CTRL+R` to mark all as read
 - At startup, if there is news dated today (UTC), the News popup opens automatically; otherwise a toast indicates no news.
@@ -204,8 +257,10 @@ Details & PKGBUILD:
 - Open URL: Ctrl+Shift+left‑click on URL
 - Show/Hide PKGBUILD: Mouse left‑click on label or `CTRL+X`; Esc closes
 - Copy PKGBUILD: Click "Copy PKGBUILD" button (requires `wl-clipboard` on Wayland or `xclip` on X11)
+  - The copied PKGBUILD includes a suffix configured in `settings.conf` (`clipboard_suffix`)
+  - This suffix serves as a reminder to review build scripts for suspicious activities
 
-For a complete, always‑current keybindings table, see the README's Keybindings section.
+For a complete, always‑current keybindings table, see the [Keyboard Shortcuts](Keyboard-Shortcuts) wiki page.
 
 ---
 
@@ -262,10 +317,27 @@ pacsea --clear-cache
 ```
 Removes all cache files (dependencies, files, services, sandbox, details) and exits.
 
+### General options
+```bash
+pacsea --dry-run              # Perform a dry run without making actual changes
+pacsea --verbose             # Enable verbose output (equivalent to --log-level debug)
+pacsea -v                     # Short form of --verbose
+pacsea --log-level <level>    # Set the logging level (trace, debug, info, warn, error)
+pacsea --no-color             # Disable colored output
+pacsea --version              # Show version information
+pacsea --help                 # Show help message
+```
+
+### Refresh package database
+```bash
+pacsea -y                     # Update package database before starting TUI
+pacsea --refresh              # Long form of -y
+```
+
 ### Getting help
 For a complete list of all available options and flags, run:
 ```bash
 pacsea --help
 ```
 
-> **Note**: All CLI commands exit after completion and don't launch the TUI interface.
+> **Note**: All CLI commands exit after completion and don't launch the TUI interface, except when using `--refresh` which updates the database and then launches the TUI.

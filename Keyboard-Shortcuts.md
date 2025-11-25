@@ -2,12 +2,17 @@
 
 Quick reference guide for all Pacsea keyboard shortcuts, organized by context and mode.
 
+**Related guides:**
+- [How to use Pacsea](How-to-use-Pacsea) — Usage instructions and workflows
+- [Configuration](Configuration) — Customize shortcuts in `keybinds.conf`
+
 ## Quick Reference
 
 | Action | Shortcut |
 |--------|----------|
 | **Help** | `F1` or `?` |
-| **Reload theme** | `Ctrl+R` |
+| **Fuzzy search** | `Ctrl+F` (toggle) |
+| **Reload config** | `Ctrl+R` |
 | **Exit** | `Ctrl+Q` |
 | **Toggle PKGBUILD** | `Ctrl+X` |
 | **Switch panes** | `Tab`, `←`, `→` |
@@ -24,7 +29,8 @@ These shortcuts work from anywhere in the application.
 | Shortcut | Action |
 |----------|--------|
 | `F1` or `?` | Open help overlay |
-| `Ctrl+R` | Reload theme configuration |
+| `Ctrl+F` | Toggle fuzzy search mode (fzf-style matching) |
+| `Ctrl+R` | Reload configuration (theme, settings, locale) |
 | `Ctrl+Q` | Exit Pacsea |
 | `Ctrl+X` | Toggle PKGBUILD viewer |
 | `Tab` | Switch to next pane |
@@ -60,6 +66,7 @@ The search pane has two modes: **Insert mode** (default, for typing) and **Norma
 | `←` | Move cursor left |
 | `→` | Move cursor right |
 | `Backspace` | Delete character before cursor |
+| `Shift+Del` | Clear entire search field |
 
 **Mode switching:**
 | Shortcut | Action |
@@ -287,7 +294,7 @@ keybind_pane_left = CTRL+Left
 keybind_pane_right = CTRL+Right
 ```
 
-See [Configuration.md](Configuration) for details on customizing keybinds.
+See [Configuration](Configuration#keybindings-keybindsconf) for complete details on customizing keybinds, including all available keybind options and format.
 
 ---
 

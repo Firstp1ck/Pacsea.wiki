@@ -3,6 +3,11 @@
 
 This guide helps you diagnose and resolve common issues with Pacsea. If you encounter a problem, follow these steps to gather information and find a solution.
 
+**Related guides:**
+- [Installation](Installation) — Installation and prerequisites
+- [How to use Pacsea](How-to-use-Pacsea) — Usage instructions and workflows
+- [Configuration](Configuration) — Configuration settings and customization
+
 ## Before Reporting Issues
 
 **IMPORTANT**: Always run Pacsea with debug logging enabled when reporting issues. This provides crucial diagnostic information.
@@ -292,6 +297,7 @@ tail -f ~/.config/pacsea/logs/pacsea.log | grep --line-buffered -E "(WARN|ERROR|
    - **Theme (`theme.conf`)**: Press `Ctrl+R` in Pacsea to explicitly reload theme colors and styling
    - **Settings (`settings.conf`)**: Changes take effect automatically — no reload needed (settings are read fresh from disk)
    - **Keybinds (`keybinds.conf`)**: Changes take effect automatically — no reload needed (keybinds are read fresh from disk)
+   - For complete configuration documentation, see [Configuration](Configuration)
 
 2. **Check config file locations:**
    ```bash
@@ -458,6 +464,7 @@ tail -f ~/.config/pacsea/logs/pacsea.log | grep --line-buffered -E "(WARN|ERROR|
    skip_preflight = false
    ```
    Changes to `skip_preflight` take effect automatically (settings are read fresh from disk). For theme changes, press `Ctrl+R` to reload.
+   For details about the Preflight modal, see [How to use Pacsea](How-to-use-Pacsea#security-scans-for-aur-packages) and [Configuration](Configuration#preflight-modal).
 
 2. **Modal navigation:**
    - Use Tab/Shift+Tab to navigate
