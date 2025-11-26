@@ -200,6 +200,51 @@ Clipboard helper:
 
 ---
 
+## AUR Comments viewer
+
+Pacsea includes a built-in viewer for AUR package comments, allowing you to read community discussions directly within the application.
+
+**Features**:
+- **Automatic fetching**: Comments are fetched from the AUR package page when you toggle the viewer
+- **Markdown support**: Comments support markdown formatting (bold, italic, code blocks, links)
+- **Clickable URLs**: Automatically detects and makes URLs clickable (http://, https://, www.)
+- **User profile links**: Click on author names to open their AUR profile page
+- **Timestamp links**: Click on timestamps to view the comment on the AUR website
+- **Auto-update**: Comments automatically update when you navigate to a different AUR package (if comments are visible)
+- **Caching**: Comments are cached in memory to avoid repeated network requests
+- **Scrollable**: Use mouse wheel or keyboard to scroll through comments
+
+**How to use**:
+1. Select an AUR package in the Results pane
+2. Toggle comments viewer using one of these methods:
+   - Press `Ctrl+T` (default keybind, configurable in `keybinds.conf`)
+   - Click the "Show comments" button in the Package Info pane
+3. Comments will be fetched and displayed in a split pane alongside Package Info
+4. Navigate between packages to automatically update comments (if comments are visible)
+5. Toggle off comments using `Ctrl+T` again or click "Hide comments"
+
+**Layout behavior**:
+- When only comments visible: Package Info 50%, Comments 50%
+- When only PKGBUILD visible: Package Info 50%, PKGBUILD 50%
+- When both visible: Package Info 50%, PKGBUILD 25%, Comments 25%
+
+**Notes**:
+- Comments are only available for AUR packages (not official repository packages)
+- Comments are fetched via web scraping from `https://aur.archlinux.org/packages/<pkgname>`
+- Comments are sorted by date (latest first)
+- If a package has no comments, you'll see "No comments yet"
+- Network errors are displayed as error messages in the comments pane
+
+**Customizing the keybind**:
+You can change the comments toggle keybind in `~/.config/pacsea/keybinds.conf`:
+```ini
+keybind_comments_toggle = CTRL+T
+```
+
+See [Keyboard Shortcuts](Keyboard-Shortcuts#global-shortcuts) for the complete list of shortcuts and [Configuration](Configuration#keybindings-keybindsconf) for keybind customization details.
+
+---
+
 ## Package updates and news
 
 ### Updates available
@@ -253,9 +298,10 @@ Install pane:
 - Remove selected / Clear all: `d` or Delete / Shift+Delete
 - Find: `/`, Enter=next, Esc=cancel
 
-Details & PKGBUILD:
+Details, PKGBUILD & Comments:
 - Open URL: Ctrl+Shift+left‑click on URL
 - Show/Hide PKGBUILD: Mouse left‑click on label or `CTRL+X`; Esc closes
+- Show/Hide Comments: Mouse left‑click on "Show comments" button or `CTRL+T`; Esc closes
 - Copy PKGBUILD: Click "Copy PKGBUILD" button (requires `wl-clipboard` on Wayland or `xclip` on X11)
   - The copied PKGBUILD includes a suffix configured in `settings.conf` (`clipboard_suffix`)
   - This suffix serves as a reminder to review build scripts for suspicious activities

@@ -15,6 +15,7 @@ Quick reference guide for all Pacsea keyboard shortcuts, organized by context an
 | **Reload config** | `Ctrl+R` |
 | **Exit** | `Ctrl+Q` |
 | **Toggle PKGBUILD** | `Ctrl+X` |
+| **Toggle Comments** | `Ctrl+T` |
 | **Switch panes** | `Tab`, `←`, `→` |
 | **Change sort** | `Shift+Tab` |
 | **Add to queue** | `Space` |
@@ -33,6 +34,7 @@ These shortcuts work from anywhere in the application.
 | `Ctrl+R` | Reload configuration (theme, settings, locale) |
 | `Ctrl+Q` | Exit Pacsea |
 | `Ctrl+X` | Toggle PKGBUILD viewer |
+| `Ctrl+T` | Toggle AUR Comments viewer |
 | `Tab` | Switch to next pane |
 | `Shift+Tab` | Change sorting mode (Best matches → AUR popularity → Alphabetical) |
 | `←` | Move focus to left pane |
@@ -179,6 +181,22 @@ Enter Normal mode by pressing `Esc` in the search pane. This mode provides effic
 
 ---
 
+## AUR Comments Viewer
+
+| Shortcut | Action |
+|----------|--------|
+| `Ctrl+T` | Toggle AUR Comments viewer |
+| `Esc` | Close Comments viewer |
+| Mouse wheel | Scroll comments content |
+| Click "Show comments" / "Hide comments" | Toggle comments viewer |
+| Click on URLs | Open URL in browser (Ctrl+Shift+click) |
+| Click on author names | Open AUR user profile in browser |
+| Click on timestamps | Open comment on AUR website in browser |
+
+**Note**: Comments are automatically updated when navigating between AUR packages (if comments are visible). Comments are only available for AUR packages, not official repository packages.
+
+---
+
 ## Preflight Modal
 
 When installing AUR packages, the Preflight modal allows you to review dependencies and run security scans.
@@ -255,6 +273,7 @@ Pacsea's search pane supports two modes for efficient navigation:
 - `Space` + `Enter` = Quick install (add to queue, then confirm)
 - `Shift+Tab` = Cycle sorting modes without opening menus
 - `Ctrl+X` = Quick PKGBUILD preview toggle
+- `Ctrl+T` = Quick AUR Comments viewer toggle
 
 ### 4. **Find Mode**
 - Press `/` in Recent or Install panes to search within lists

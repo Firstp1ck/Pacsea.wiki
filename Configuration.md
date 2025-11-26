@@ -112,6 +112,7 @@ keybind_help = F1
 keybind_reload_theme = CTRL+R
 keybind_exit = CTRL+Q
 keybind_show_pkgbuild = CTRL+X
+keybind_comments_toggle = CTRL+T
 ```
 
 Defaults (comprehensive):
@@ -123,6 +124,7 @@ keybind_help = ?
 keybind_reload_theme = CTRL+R
 keybind_exit = CTRL+Q
 keybind_show_pkgbuild = CTRL+X
+keybind_comments_toggle = CTRL+T
 
 # GLOBAL — Pane switching
 keybind_pane_left = Left
@@ -203,6 +205,7 @@ keybind_news_mark_all_read = CTRL+R
 
 Recognized aliases (compatibility):
 - `keybind_help_overlay`, `keybind_reload`, `keybind_quit`, `keybind_pkgbuild`, `keybind_toggle_pkgbuild`, `keybind_sort`, `keybind_next_pane`, `keybind_switch_pane`
+- `keybind_show_comments`, `keybind_toggle_comments` (for `keybind_comments_toggle`)
 
 ### Theme keys (`theme.conf`)
 
