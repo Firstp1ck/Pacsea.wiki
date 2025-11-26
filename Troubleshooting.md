@@ -246,26 +246,21 @@ tail -f ~/.config/pacsea/logs/pacsea.log | grep --line-buffered -E "(WARN|ERROR|
 
 **Solutions:**
 
-1. **Check package database sync:**
-   ```bash
-   sudo pacman -Sy
-   ```
-
-2. **Verify disk space:**
+1. **Verify disk space:**
    ```bash
    df -h
    ```
 
-3. **Check for conflicting packages:**
+2. **Check for conflicting packages:**
    ```bash
    sudo pacman -Syu  # Update system first
    ```
 
-4. **Review package dependencies:**
+3. **Review package dependencies:**
    - Use the Preflight modal (if `skip_preflight = false` in `settings.conf`)
    - Check for dependency conflicts before installing
 
-5. **For AUR packages:**
+4. **For AUR packages:**
    - Ensure `base-devel` group is installed:
      ```bash
      sudo pacman -S --needed base-devel
@@ -273,7 +268,7 @@ tail -f ~/.config/pacsea/logs/pacsea.log | grep --line-buffered -E "(WARN|ERROR|
    - Check PKGBUILD for special requirements
    - Review AUR comments for known issues
 
-6. **Run installation manually to see detailed errors:**
+5. **Run installation manually to see detailed errors:**
    ```bash
    # For official packages:
    sudo pacman -S package-name
@@ -400,12 +395,7 @@ tail -f ~/.config/pacsea/logs/pacsea.log | grep --line-buffered -E "(WARN|ERROR|
    show_keybinds_footer = false
    ```
 
-5. **Update package database:**
-   ```bash
-   sudo pacman -Sy
-   ```
-
-6. **Check network latency:**
+5. **Check network latency:**
    ```bash
    ping aur.archlinux.org
    ```
