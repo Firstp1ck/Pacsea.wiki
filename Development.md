@@ -216,7 +216,6 @@ RUST_TEST_THREADS=1 cargo test
 ### Writing Tests
 
 **Guidelines:**
-- Use `#[allow(clippy::cognitive_complexity, clippy::too_many_lines)]` for complex integration tests if needed
 - Tests should be deterministic and not rely on external state
 - Use `--dry-run` in tests that would modify the system
 - For bug fixes: create failing tests first, then fix the issue
