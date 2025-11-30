@@ -31,8 +31,14 @@ Tips:
 - Configure fuzzy search to be enabled by default via `fuzzy_search = true` in `settings.conf` (see [Configuration](Configuration#behavior))
 
 Sorting and filters:
-- Click “Sort ▾” in the Results title to switch between Best matches (relevance), AUR popularity, or Alphabetical (Pacman‑first).
+- Click "Sort ▾" in the Results title to switch between Best matches (relevance), AUR popularity, or Alphabetical (Pacman‑first).
 - Toggle repo visibility by clicking badges: [AUR], [core], [extra], [multilib], [EOS].
+
+**AUR package status markings**:
+- **[OOD]** - Out-of-date packages flagged by maintainers (displayed in red)
+- **[ORPHAN]** - Orphaned packages with no active maintainer (displayed in red)
+- These markers appear before the package name in the Results list
+- Help identify packages that may need attention before installation
 
 Focused details:
 - The Package Info pane reflects the selection in your currently focused pane (Results, Recent, or Install/Remove).
@@ -111,7 +117,16 @@ Pacsea includes a comprehensive security scanning workflow for AUR packages:
 - **ShellCheck**: Linting for PKGBUILD and .install scripts
 - **VirusTotal**: Hash lookups (requires API key configuration)
 - **Custom patterns**: Suspicious pattern scanning
-- **aur-sleuth**: LLM-based audit tool
+- **aur-sleuth**: LLM-based audit tool (runs in a separate terminal window)
+
+**aur-sleuth setup**:
+- First-time setup required: Options → Optional Deps → Navigate to "aur-sleuth-setup" → Press Enter
+- Setup wizard helps you:
+  - Install aur-sleuth (choose system or user installation)
+  - Configure your API endpoint and key
+  - Select your preferred model
+- Runs in a separate terminal window so you can continue using Pacsea
+- Uses proxy and certificate settings from your Pacsea configuration
 
 **How to use (Install actions)**:
 1. Queue AUR packages for installation
@@ -200,6 +215,29 @@ Clipboard helper:
 
 ---
 
+## AUR Package Status Markings
+
+Pacsea displays status indicators for AUR packages to help you identify packages that may need attention:
+
+**Out-of-date packages [OOD]**:
+- Shown in red before the package name
+- Package has been flagged as out-of-date
+- May need an update or the maintainer may be inactive
+- Check the AUR package page for more details before installing
+
+**Orphaned packages [ORPHAN]**:
+- Shown in red before the package name
+- Package has no active maintainer
+- May still work but won't receive updates
+- Consider finding an alternative if regular updates are important
+
+**How to use**:
+- Markings appear automatically in the Results list
+- No action needed - they're just for information
+- Click the package to see details or use Comments viewer (`Ctrl+T`) to read discussions
+
+---
+
 ## AUR Comments viewer
 
 Pacsea includes a built-in viewer for AUR package comments, allowing you to read community discussions directly within the application.
@@ -251,9 +289,13 @@ See [Keyboard Shortcuts](Keyboard-Shortcuts#global-shortcuts) for the complete l
 - A button at the top of the interface shows how many packages have updates available
 - Click the button to view a detailed list of all available updates, showing both current and new versions for each package
 - The update list includes both official repository packages and AUR packages
-- Press Enter on an update to open the Preflight modal for that package (respects `skip_preflight` setting)
+- **Preflight integration**: Press Enter on an update to review it in detail before installing
+  - Check dependencies, files, and potential conflicts
+  - For AUR packages, you can run security scans
+  - Can be disabled with `skip_preflight` setting (see [Configuration](Configuration#preflight-modal))
 - Updates are automatically checked in the background every 30 seconds (configurable via `updates_refresh_interval` in `settings.conf` - see [Configuration](Configuration#behavior))
 - The updates list refreshes automatically after package installation
+- Real-time progress display during update operations
 
 ### News and status indicators
 - Options → "Arch Linux News" shows the latest items. Titles with "critical" or "require(s) manual intervention" are highlighted; Enter opens the link.
@@ -268,6 +310,12 @@ See [Keyboard Shortcuts](Keyboard-Shortcuts#global-shortcuts) for the complete l
 Panels dropdown:
 - Quickly hide/show the Recent pane, the Install/Remove pane, and the Keybinds footer.
 - Your choices persist in `settings.conf` (`show_recent_pane`, `show_install_pane`, `show_keybinds_footer`) and are restored on next run.
+
+**Collapsed menu**:
+- Automatically appears when your window is too narrow for all menu buttons
+- Provides access to Config/Lists, Panels, and Options in one compact menu
+- Click the collapsed menu button to open it
+- Works seamlessly when resizing your terminal window
 
 ---
 
