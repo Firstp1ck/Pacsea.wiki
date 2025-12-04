@@ -305,6 +305,38 @@ See [Keyboard Shortcuts](Keyboard-Shortcuts#global-shortcuts) for the complete l
 
 ---
 
+## Announcements
+
+Pacsea includes an announcement system to keep you informed about important updates, new features, security issues, and development information.
+
+**Types of announcements**:
+- **Version announcements**: Automatically shown when you first launch a new version, highlighting what's new in that release. These are always shown regardless of settings.
+- **Remote announcements**: Important updates and notices fetched from the announcement service. These can be disabled via the `get_announcement` setting (see [Configuration](Configuration#announcements)).
+
+**Features**:
+- **Smart display**: Announcements appear at startup in a modal dialog
+- **Clickable URLs**: URLs in announcement content are automatically detected and clickable (opens in your default browser)
+- **Markdown support**: Announcements support markdown formatting (headers, bold, italic, code blocks, links)
+- **Persistent read status**: Mark announcements as read so they won't appear again
+- **Sequential display**: Multiple announcements are shown one at a time (version announcements first, then remote announcements, then news items)
+
+**How to use**:
+- **Mark as read**: Press `r` to mark the current announcement as read. It won't show again on future startups.
+- **Dismiss temporarily**: Press `Enter`, `Esc`, or `q` to dismiss the announcement. It will show again on the next startup.
+- **Scroll content**: Use `↑`/`↓`, `j`/`k`, or `PageUp`/`PageDown` to scroll through long announcement content
+- **Click URLs**: Click on any URL in the announcement content to open it in your browser
+
+**Configuration**:
+- Disable remote announcements by setting `get_announcement = false` in `~/.config/pacsea/settings.conf` (see [Configuration](Configuration#announcements))
+- Version announcements always show when you first launch a new version, regardless of this setting
+
+**Announcement queue**:
+- Announcements are shown sequentially: version announcements first, then remote announcements, then news items
+- Each announcement must be dismissed or marked as read before the next one appears
+- News items are queued to show after all announcements are dismissed
+
+---
+
 ## Panels visibility and persistence
 
 Panels dropdown:

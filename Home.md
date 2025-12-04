@@ -13,6 +13,7 @@ Fast TUI for searching, inspecting, and queueing pacman/AUR packages on Arch Lin
 - **Package downgrade**: Downgrade installed packages to previous versions using the `downgrade` tool
 - **Distro-aware updates**: Automatic detection and use of appropriate mirror tools for Manjaro, EndeavourOS, CachyOS, Artix, and standard Arch
 - **Helpful tools**: System update dialog with distro-aware mirror management and Arch News popup
+- **Announcements**: Version-specific and remote announcements shown at startup with clickable URLs and persistent read status
 - **TUI Optional Deps**: Install and verify recommended helper tools directly from a dedicated view with environment-aware defaults
 - **Preflight modal**: Inspect dependencies, files, config conflicts, and optionally run AUR security scans before installs/removals. For Remove actions, review reverse dependencies and affected services
 - **CLI Commands**: Manage packages from the command line without launching the TUI (search, install, remove, update, list, news, clear cache)

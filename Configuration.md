@@ -77,6 +77,13 @@ The loader reports precise issues with line numbers and suggestions:
 - `news_read_symbol` — symbol for read items (default: `✓`)
 - `news_unread_symbol` — symbol for unread items (default: `∘`)
 
+**Announcements**:
+- `get_announcement` — `true`/`false`; enable fetching remote announcements from GitHub Gist at startup (default: `true`)
+  - When `true`, Pacsea fetches remote announcements from the configured GitHub Gist URL
+  - Version-specific announcements always show regardless of this setting
+  - Remote announcements support version range filtering and expiration dates
+  - See [How to use Pacsea](How-to-use-Pacsea#announcements) for details
+
 **VirusTotal**:
 - `virustotal_api_key` — API key for VirusTotal scans (optional, can also be configured via Optional Deps modal)
 

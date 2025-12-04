@@ -170,6 +170,22 @@ Enter Normal mode by pressing `Esc` in the search pane. This mode provides effic
 
 ---
 
+## Announcement Modal
+
+Announcements appear at startup to inform you about important updates, new features, and security information.
+
+| Shortcut | Action |
+|----------|--------|
+| `↑` / `↓` or `j` / `k` | Scroll announcement content |
+| `PageUp` / `PageDown` | Scroll by 10 lines |
+| `r` | Mark announcement as read (won't show again) |
+| `Enter` / `Esc` / `q` | Dismiss temporarily (shows again on next startup) |
+| Click URL | Open URL in browser |
+
+**Note**: Multiple announcements are shown sequentially. Each must be dismissed or marked as read before the next appears. Version announcements always show when you first launch a new version, regardless of the `get_announcement` setting.
+
+---
+
 ## PKGBUILD Viewer
 
 | Shortcut | Action |
