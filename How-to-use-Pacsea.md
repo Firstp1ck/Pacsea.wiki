@@ -181,13 +181,19 @@ Options → "Update System" opens a checklist to run common maintenance actions 
 - Update AUR packages (paru/yay)
 - Clear pacman and AUR caches
 
+**Force Sync mode**: When on the pacman update row, you can toggle between sync modes:
+- **Normal (-Syu)**: Standard sync - only refreshes package databases that have changed
+- **Force Sync (-Syyu)**: Force-refreshes all package databases, even if unchanged
+
+Use `←`/`→` or `Tab` keys on the pacman row to toggle between modes. Force Sync is useful after switching mirrors or when you suspect database corruption.
+
 **Distro-aware behavior**: Pacsea automatically detects your distribution and uses the appropriate mirror tool:
 - **Manjaro**: Uses `pacman-mirrors`
 - **EndeavourOS**: Uses `eos-rankmirrors`
 - **CachyOS**: Uses `cachyos-rate-mirrors`
 - **Standard Arch**: Uses `reflector`
 
-Use Space to toggle items and Enter to execute the selected actions.
+Use `Space` to toggle items and `Enter` to execute the selected actions.
 
 ---
 
@@ -294,7 +300,7 @@ See [Keyboard Shortcuts](Keyboard-Shortcuts#global-shortcuts) for the complete l
   - For AUR packages, you can run security scans
   - Can be disabled with `skip_preflight` setting (see [Configuration](Configuration#preflight-modal))
 - Updates are automatically checked in the background every 30 seconds (configurable via `updates_refresh_interval` in `settings.conf` - see [Configuration](Configuration#behavior))
-- The updates list refreshes automatically after package installation
+- The updates count refreshes automatically after install, remove, or downgrade operations
 - Real-time progress display during update operations
 
 ### News and status indicators

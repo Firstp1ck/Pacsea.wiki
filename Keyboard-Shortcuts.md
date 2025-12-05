@@ -244,8 +244,13 @@ When installing AUR packages, the Preflight modal allows you to review dependenc
 |----------|--------|
 | `↑` / `↓` | Navigate update options |
 | `Space` | Toggle selected option |
+| `←` / `→` / `Tab` | Toggle sync mode on pacman row (Normal ↔ Force Sync) |
 | `Enter` | Execute selected actions |
 | `Esc` | Cancel and return to main view |
+
+**Sync modes** (on pacman update row):
+- **Normal (-Syu)**: Standard sync, refreshes only changed databases
+- **Force Sync (-Syyu)**: Force-refreshes all databases (useful after mirror changes)
 
 ---
 
