@@ -303,11 +303,14 @@ See [Keyboard Shortcuts](Keyboard-Shortcuts#global-shortcuts) for the complete l
 - The updates count refreshes automatically after install, remove, or downgrade operations
 - Real-time progress display during update operations
 
-### News and status indicators
-- Options → "Arch Linux News" shows the latest items. Titles with "critical" or "require(s) manual intervention" are highlighted; Enter opens the link.
-- **News actions**: Press `r` to mark an item as read, `CTRL+R` to mark all as read
-- At startup, if there is news dated today (UTC), the News popup opens automatically; otherwise a toast indicates no news.
-- A compact AUR/Arch status indicator shows whether services are operational or have incidents today.
+### News mode (Arch news & advisories)
+- Switch modes via **Options → News mode** (Normal mode: `Shift+O` opens Options, then choose "News mode"). Set `app_start_mode = news` in `settings.conf` to start there by default (alias `start_in_news` is accepted).
+- Layout: the center pane lists news/advisory items with a search bar; left pane shows search history; right pane shows bookmarks. Use `Tab`/`←`/`→` to move between results, history, and bookmarks. Hide/show history or bookmarks from the Panels menu (`Shift+P`).
+- Filters: header chips toggle Arch news, security advisories, and installed-only advisories. An age filter cycles 7/30/90 days or all items via Options → "News age" (persisted; default 30 days).
+- Search: type in the news search bar to filter; searches auto-save to history (deduped, persisted). Pick a history entry to reuse a query.
+- Actions: `Enter` opens the selected item in your browser; `r` marks the selection as read; `Ctrl+R` marks all visible items read; `Space` bookmarks the selected item and stores a cached copy of its content.
+- Bookmarks: live in the right pane; `j`/`k` or arrows move; `Enter` loads the bookmarked item and its cached body; `Delete` removes it. Cached content is reused on reopen to avoid refetching.
+- Content: selecting an item fetches and caches the article body; reopening uses the cache when available. Installed-only filter keeps advisories scoped to packages on your system.
 
 ---
 

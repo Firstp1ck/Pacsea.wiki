@@ -3,6 +3,7 @@ Fast TUI for searching, inspecting, and queueing pacman/AUR packages on Arch Lin
 
 ### Features
 - **Security Scan for AUR Packages**: Comprehensive security scanning workflow with multiple tools (ClamAV, Trivy, Semgrep, ShellCheck, VirusTotal, custom patterns, aur-sleuth) and detailed scan summaries
+- **News feed & advisories**: News mode with Arch news plus security advisories, filters (Arch/advisory/installed-only, age), search with history, bookmarks, read/unread tracking, and cached article bodies
 - **Unified search**: Fast results across official repos and the AUR
 - **Keyboard‑first**: Minimal keystrokes, Vim‑friendly navigation
 - **Queue & install**: Space to add, Enter to confirm installs. Press S in the confirm dialog to scan AUR packages before installing

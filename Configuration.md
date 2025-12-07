@@ -52,6 +52,7 @@ The loader reports precise issues with line numbers and suggestions:
 - `search_startup_mode` — `true`/`false`; when `true`, starts in normal mode (default: `false`, starts in insert mode)
 - `fuzzy_search` — `true`/`false`; enable fuzzy search mode by default on startup (default: `false`)
 - `updates_refresh_interval` — refresh interval in seconds for checkupdates and AUR helper checks (default: 30)
+- `app_start_mode` — `package` | `news`; choose startup mode (default: `package`, alias `start_in_news`)
 
 **Preflight modal**:
 - `skip_preflight` — `true`/`false`; when `true`, bypasses the Preflight confirmation modal and executes install/remove/downgrade actions immediately (default: `false`)
@@ -76,6 +77,10 @@ The loader reports precise issues with line numbers and suggestions:
 **News**:
 - `news_read_symbol` — symbol for read items (default: `✓`)
 - `news_unread_symbol` — symbol for unread items (default: `∘`)
+- `news_filter_show_arch_news` — `true`/`false`; show Arch news items in News mode (default: `true`)
+- `news_filter_show_advisories` — `true`/`false`; show security advisories in News mode (default: `true`)
+- `news_filter_installed_only` — `true`/`false`; when `true`, advisories are scoped to installed packages (default: `true`)
+- `news_max_age_days` — maximum age in days for news/advisories; set empty/omitted for no limit (default: `30`)
 
 **Announcements**:
 - `get_announcement` — `true`/`false`; enable fetching remote announcements from GitHub Gist at startup (default: `true`)

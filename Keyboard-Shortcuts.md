@@ -20,6 +20,8 @@ Quick reference guide for all Pacsea keyboard shortcuts, organized by context an
 | **Change sort** | `Shift+Tab` |
 | **Add to queue** | `Space` |
 | **Install/Confirm** | `Enter` |
+| **Mark news read** | `r` (News mode) |
+| **Bookmark news item** | `Space` (News mode) |
 
 ---
 
@@ -158,15 +160,21 @@ Enter Normal mode by pressing `Esc` in the search pane. This mode provides effic
 
 ---
 
-## News Dialog
+## News Mode
 
 | Shortcut | Action |
 |----------|--------|
-| `↑` / `↓` | Navigate news items |
-| `Enter` | Open selected news item in browser |
+| `↑` / `↓` or `j` / `k` | Navigate news items |
+| `Enter` | Open selected news item in browser and load content |
+| `Space` | Bookmark selected news item and cache its content |
 | `r` | Mark selected item as read |
-| `Ctrl+R` | Mark all items as read |
-| `Esc` | Close news dialog |
+| `Ctrl+R` | Mark all visible items as read |
+| `Tab` / `←` / `→` | Move focus between news results, history, and bookmarks panes |
+| `Delete` | Remove selected bookmark (when focused on Bookmarks pane) |
+
+**Notes:**
+- Options menu (`Shift+O` in Normal mode) switches between Package/News modes and includes the news age filter toggle (7/30/90 days or all).
+- Panels menu (`Shift+P` in Normal mode) toggles the News History and Bookmarks panes.
 
 ---
 
