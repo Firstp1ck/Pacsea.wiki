@@ -49,6 +49,44 @@ Run (AUR installs):
 pacsea                 # default command when installed from AUR
 ```
 
+### Install via Cargo
+
+For a universal installation method that works on any system with Rust installed, you can install Pacsea directly from [crates.io](https://crates.io/crates/pacsea) using Cargo:
+
+#### Prerequisites
+- [Rust toolchain](https://www.rust-lang.org/tools/install) installed and configured
+- Network access to download from crates.io
+
+#### Installation
+```bash
+cargo install pacsea
+```
+
+This command will:
+1. Download the latest published version from crates.io
+2. Compile and install Pacsea to `~/.cargo/bin/pacsea`
+3. Add the binary to your PATH (if `~/.cargo/bin` is in your PATH)
+
+#### Run
+```bash
+pacsea                 # runs the installed binary
+```
+
+#### Update
+To update to the latest version:
+```bash
+cargo install pacsea --force
+```
+
+The `--force` flag reinstalls even if the version is the same, ensuring you get the latest published release.
+
+#### Comparison to AUR methods
+| Method | Scope | Dependencies | Update Method | Use Case |
+|--------|-------|--------------|---------------|----------|
+| **AUR (pacsea-bin)** | Arch Linux only | AUR helper (paru/yay) | `paru -Syu` or `yay -Syu` | Stable releases on Arch |
+| **AUR (pacsea-git)** | Arch Linux only | AUR helper (paru/yay) | `paru -Syu` or `yay -Syu` | Latest development on Arch |
+| **Cargo** | Any OS with Rust | Rust toolchain | `cargo install pacsea --force` | Universal installation |
+
 ### Build from source
 
 1) Install Rust toolchain
