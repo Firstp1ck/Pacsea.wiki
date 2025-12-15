@@ -178,7 +178,7 @@ The modal blocks main UI interactions to prevent accidental clicks/keys while co
 Options → "Update System" opens a checklist to run common maintenance actions in a terminal:
 - Update Arch mirrors (optionally pick a country, distro-aware tool selection)
 - Update system packages (sudo pacman -Syu)
-- Update AUR packages (paru/yay)
+- Update AUR packages (paru/yay -Sua, only updates AUR packages since official packages are already updated)
 - Clear pacman and AUR caches
 
 **Force Sync mode**: When on the pacman update row, you can toggle between sync modes:
@@ -194,6 +194,12 @@ Use `←`/`→` or `Tab` keys on the pacman row to toggle between modes. Force S
 - **Standard Arch**: Uses `reflector`
 
 Use `Space` to toggle items and `Enter` to execute the selected actions.
+
+**AUR update behavior**:
+- AUR updates use `-Sua` flag (only updates AUR packages, not official packages which are already updated by pacman)
+- If pacman update fails but AUR update is enabled, a confirmation popup appears asking if you want to continue with AUR update anyway
+- Press `Enter` or `Y` to continue with AUR update, or `Esc`, `Q`, or `N` to cancel
+- This allows you to proceed with AUR updates even if pacman encountered issues, though it may fail if AUR packages require newer official packages
 
 ---
 
@@ -426,7 +432,7 @@ Removes packages with a confirmation prompt. After removal, shows any remaining 
 ```bash
 pacsea -u          # or: pacsea --update
 ```
-Updates both official packages (`sudo pacman -Syu`) and AUR packages (via `paru` or `yay`). Results are logged to `~/.config/pacsea/logs/update.log`.
+Updates both official packages (`sudo pacman -Syu`) and AUR packages (via `paru -Sua` or `yay -Sua`). The AUR update uses `-Sua` to only update AUR packages since official packages are already updated by pacman. If pacman update fails, AUR update is skipped automatically. Results are logged to `~/.config/pacsea/logs/update.log` with detailed failure summaries including failed commands and packages.
 
 ### List installed packages
 ```bash
