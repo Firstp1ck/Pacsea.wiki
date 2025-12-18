@@ -12,6 +12,14 @@ Before starting, ensure you have:
 3. **Terminal emulator** (at least one of: `alacritty`, `kitty`, `ghostty`, `xterm`, `gnome-terminal`, `konsole`, `xfce4-terminal`, `tilix`, `mate-terminal`)
 4. **Rust toolchain** (stable)
 
+### Important Notes
+
+- Always use `--dry-run` during initial testing to avoid system changes
+- Test in a VM or isolated environment when possible
+- For password-related tests, ensure you have sudo access configured
+- Check the PR description or release notes for specific features being tested
+- Report bugs with detailed logs and steps to reproduce
+
 ### Step-by-Step Setup
 
 #### Step 1: Install Rust toolchain
@@ -204,13 +212,5 @@ For specific feature testing, check for PR documentation files in `dev/PR/` dire
 3. Start with dry-run mode: `cargo run -- --dry-run`
 4. Follow the testing checklist systematically
 5. Report issues with logs: `RUST_LOG=pacsea=debug cargo run -- --dry-run > test.log 2>&1`
-
-### Important Notes
-
-- Always use `--dry-run` during initial testing to avoid system changes
-- Test in a VM or isolated environment when possible
-- For password-related tests, ensure you have sudo access configured
-- Check the PR description or release notes for specific features being tested
-- Report bugs with detailed logs and steps to reproduce
 
 You're ready to start QA testing.
