@@ -167,14 +167,17 @@ Enter Normal mode by pressing `Esc` in the search pane. This mode provides effic
 | `↑` / `↓` or `j` / `k` | Navigate news items |
 | `Enter` | Open selected news item in browser and load content |
 | `Space` | Bookmark selected news item and cache its content |
-| `r` | Mark selected item as read |
+| `r` | Mark selected item as read/unread (toggle) |
 | `Ctrl+R` | Mark all visible items as read |
+| `Shift+Tab` | Cycle through sort modes (date → title → severity → unread status) |
 | `Tab` / `←` / `→` | Move focus between news results, history, and bookmarks panes |
 | `Delete` | Remove selected bookmark (when focused on Bookmarks pane) |
 
 **Notes:**
-- Options menu (`Shift+O` in Normal mode) switches between Package/News modes and includes the news age filter toggle (7/30/90 days or all).
+- Options menu (`Shift+O` in Normal mode) switches between Package/News modes and includes the news age filter toggle.
 - Panels menu (`Shift+P` in Normal mode) toggles the News History and Bookmarks panes.
+- Filter chips in the header allow toggling each news source type (Arch news, advisories, updates, AUR comments) with clickable areas.
+- Sorting with `Shift+Tab` works consistently across all panes and modes (Package and News).
 
 ---
 

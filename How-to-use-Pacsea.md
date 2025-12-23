@@ -309,14 +309,66 @@ See [Keyboard Shortcuts](Keyboard-Shortcuts#global-shortcuts) for the complete l
 - The updates count refreshes automatically after install, remove, or downgrade operations
 - Real-time progress display during update operations
 
-### News mode (Arch news & advisories)
-- Switch modes via **Options → News mode** (Normal mode: `Shift+O` opens Options, then choose "News mode"). Set `app_start_mode = news` in `settings.conf` to start there by default (alias `start_in_news` is accepted).
-- Layout: the center pane lists news/advisory items with a search bar; left pane shows search history; right pane shows bookmarks. Use `Tab`/`←`/`→` to move between results, history, and bookmarks. Hide/show history or bookmarks from the Panels menu (`Shift+P`).
-- Filters: header chips toggle Arch news, security advisories, and installed-only advisories. An age filter cycles 7/30/90 days or all items via Options → "News age" (persisted; default 30 days).
-- Search: type in the news search bar to filter; searches auto-save to history (deduped, persisted). Pick a history entry to reuse a query.
-- Actions: `Enter` opens the selected item in your browser; `r` marks the selection as read; `Ctrl+R` marks all visible items read; `Space` bookmarks the selected item and stores a cached copy of its content.
-- Bookmarks: live in the right pane; `j`/`k` or arrows move; `Enter` loads the bookmarked item and its cached body; `Delete` removes it. Cached content is reused on reopen to avoid refetching.
-- Content: selecting an item fetches and caches the article body; reopening uses the cache when available. Installed-only filter keeps advisories scoped to packages on your system.
+### News mode (Extended News Feed)
+Pacsea's News Mode provides a comprehensive feed of Arch Linux news, security advisories, package updates, and AUR comments with advanced filtering and smart features.
+
+**Switching to News mode:**
+- Switch modes via **Options → News mode** (Normal mode: `Shift+O` opens Options, then choose "News mode")
+- Set `app_start_mode = news` in `settings.conf` to start directly in News mode (default: `package`)
+
+**News sources:**
+- **Arch Linux News**: Latest announcements and updates from archlinux.org
+- **Security Advisories**: Security alerts with severity indicators and affected packages
+- **Package Updates**: Track version changes for your installed packages with automatic change detection (version, maintainer, dependencies)
+- **AUR Comments**: Recent community discussions and feedback from AUR package pages
+
+**Layout:**
+- Center pane lists news items with a search bar
+- Left pane shows search history
+- Right pane shows bookmarks
+- Use `Tab`/`←`/`→` to move between results, history, and bookmarks
+- Hide/show history or bookmarks from the Panels menu (`Shift+P`)
+
+**Filters:**
+- Header filter chips toggle each source type: Arch news, security advisories, package updates, and AUR comments
+- Installed-only filter: When enabled, shows only advisories and updates for packages on your system
+- Age filter: Configure maximum age in days via `news_max_age_days` in `settings.conf` (default: unlimited). Filter chips show active filters with clickable areas for easy toggling.
+
+**Sorting:**
+- Use `Shift+Tab` to cycle through sort modes: date, title, severity (for advisories), or unread status
+- Sorting works consistently across all panes and modes
+
+**Search:**
+- Type in the news search bar to filter items
+- Searches auto-save to history (deduped, persisted)
+- Pick a history entry to reuse a query
+
+**Actions:**
+- `Enter`: Opens the selected item in your browser and loads its content
+- `r`: Marks the selected item as read/unread (toggle)
+- `Ctrl+R`: Marks all visible items as read
+- `Space`: Bookmarks the selected item and stores a cached copy of its content
+
+**Bookmarks:**
+- Bookmarks live in the right pane
+- `j`/`k` or arrows to navigate; `Enter` loads the bookmarked item and its cached body
+- `Delete` removes a bookmark
+- Cached content is reused on reopen to avoid refetching
+
+**Smart features:**
+- **Change Detection**: Automatically detects package changes (version, maintainer, dependencies) and highlights them in package update items
+- **Offline Support**: Caches package data to disk for offline access and faster loading. Multi-layer caching (15min memory, 14 days disk) reduces network requests
+- **Background Processing**: Failed requests are automatically retried in the background with exponential backoff (10s, 20s, 40s), up to 3 attempts
+- **Streaming Updates**: After initial 50 items, additional news items load automatically in the background and stream to the UI at 1 per second
+- **AUR Balance**: Ensures AUR packages are always represented alongside official packages (dedicated allocation)
+- **Rate Limiting**: Intelligent request management prevents server blocking
+- **Error Recovery**: Gracefully handles repeated failures without blocking your workflow
+
+**Content:**
+- Selecting an item fetches and caches the article body
+- Reopening uses the cache when available
+- Installed-only filter keeps advisories scoped to packages on your system
+- Package updates show change indicators when versions, maintainers, or dependencies have changed
 
 ---
 
@@ -358,11 +410,20 @@ Panels dropdown:
 - Quickly hide/show the Recent pane, the Install/Remove pane, and the Keybinds footer.
 - Your choices persist in `settings.conf` (`show_recent_pane`, `show_install_pane`, `show_keybinds_footer`) and are restored on next run.
 
+**Enhanced footer**:
+- The Keybinds footer now displays keybindings in a multi-line format for better readability
+- Shows all relevant shortcuts for the current context and mode
+
 **Collapsed menu**:
 - Automatically appears when your window is too narrow for all menu buttons
 - Provides access to Config/Lists, Panels, and Options in one compact menu
 - Click the collapsed menu button to open it
 - Works seamlessly when resizing your terminal window
+
+**Loading indicators**:
+- Visual feedback during data fetching with informative messages
+- Loading states are clearly indicated throughout the application
+- Helps you understand when operations are in progress
 
 ---
 
@@ -372,6 +433,7 @@ Core navigation:
 - Help overlay: F1 or `?`
 - Switch panes: Tab / Shift+Tab, or ← / →
 - Exit: Ctrl+C (Esc does not quit; it cancels/defocuses)
+- Extended keybinds: Shift+char keybind support is available across all panes and modes for consistent navigation
 
 Search pane:
 - Move selection: ↑ / ↓ / PageUp / PageDown
