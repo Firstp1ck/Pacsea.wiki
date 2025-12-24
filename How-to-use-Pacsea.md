@@ -336,17 +336,21 @@ Pacsea's News Mode provides a comprehensive feed of Arch Linux news, security ad
 
 **Sorting:**
 - Use `Shift+Tab` to cycle through sort modes: date, title, severity (for advisories), or unread status
+- Sort menu stays open until you select an option or close it (no longer auto-closes)
+- The `change_sort` keybind is shown in the help footer in News mode
 - Sorting works consistently across all panes and modes
 
 **Search:**
 - Type in the news search bar to filter items
+- **Independent search inputs**: News mode and Package mode have separate search fields — no shared state when switching between modes
+- Search text is preserved when switching modes, so you can switch back and forth without losing your queries
 - Searches auto-save to history (deduped, persisted)
 - Pick a history entry to reuse a query
 
 **Actions:**
 - `Enter`: Opens the selected item in your browser and loads its content
-- `r`: Marks the selected item as read/unread (toggle)
-- `Ctrl+R`: Marks all visible items as read
+- `r`: Marks the selected item as read/unread (toggle) — **only works in normal mode** (prevents accidental marking when typing 'r' in insert mode)
+- `Ctrl+R`: Marks all visible items as read — **only works in normal mode**
 - `Space`: Bookmarks the selected item and stores a cached copy of its content
 
 **Bookmarks:**

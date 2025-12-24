@@ -167,17 +167,20 @@ Enter Normal mode by pressing `Esc` in the search pane. This mode provides effic
 | `↑` / `↓` or `j` / `k` | Navigate news items |
 | `Enter` | Open selected news item in browser and load content |
 | `Space` | Bookmark selected news item and cache its content |
-| `r` | Mark selected item as read/unread (toggle) |
-| `Ctrl+R` | Mark all visible items as read |
+| `r` | Mark selected item as read/unread (toggle) — **normal mode only** |
+| `Ctrl+R` | Mark all visible items as read — **normal mode only** |
 | `Shift+Tab` | Cycle through sort modes (date → title → severity → unread status) |
 | `Tab` / `←` / `→` | Move focus between news results, history, and bookmarks panes |
 | `Delete` | Remove selected bookmark (when focused on Bookmarks pane) |
 
 **Notes:**
+- **Independent search inputs**: News mode and Package mode have separate search fields. Search text is preserved when switching between modes.
+- **Mark-as-read behavior**: The `r` and `Ctrl+R` shortcuts only work in normal mode (not in insert mode), preventing accidental marking when typing 'r' in the search field. This is more consistent with vim-like behavior.
 - Options menu (`Shift+O` in Normal mode) switches between Package/News modes and includes the news age filter toggle.
 - Panels menu (`Shift+P` in Normal mode) toggles the News History and Bookmarks panes.
 - Filter chips in the header allow toggling each news source type (Arch news, advisories, updates, AUR comments) with clickable areas.
-- Sorting with `Shift+Tab` works consistently across all panes and modes (Package and News).
+- Sorting with `Shift+Tab` works consistently across all panes and modes (Package and News). The sort menu stays open until you select an option or close it.
+- The `change_sort` keybind (`Shift+Tab`) is shown in the help footer in News mode for easy reference.
 
 ---
 
