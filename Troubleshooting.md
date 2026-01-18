@@ -285,6 +285,7 @@ tail -f ~/.config/pacsea/logs/pacsea.log | grep --line-buffered -E "(WARN|ERROR|
 - Config changes don't take effect
 - Errors about unknown config keys
 - Theme/colors not applying
+- Import operations fail with invalid package names
 
 **Solutions:**
 
@@ -323,6 +324,13 @@ tail -f ~/.config/pacsea/logs/pacsea.log | grep --line-buffered -E "(WARN|ERROR|
    ls -l ~/.config/pacsea/*.conf
    # Should be readable/writable by your user
    ```
+
+6. **Package import validation:**
+   Enhanced input validation in import modals now provides better error messages for invalid package names. If importing packages fails:
+   - Check that package names are valid (no special characters, proper format)
+   - Ensure one package name per line in import files
+   - Comments (lines starting with `#`) are automatically ignored
+   - Invalid entries are now caught earlier with clearer error messages
 
 ---
 
@@ -504,6 +512,13 @@ tail -f ~/.config/pacsea/logs/pacsea.log | grep --line-buffered -E "(WARN|ERROR|
    
    # Manjaro
    sudo pacman-mirrors --geoip
+   ```
+
+5. **Enhanced error handling:**
+   Pacsea now provides improved error messages and recovery for mirror index operations. If you encounter issues, check the logs for detailed error information:
+   ```bash
+   pacsea --verbose
+   # Check ~/.config/pacsea/logs/pacsea.log for mirror-related errors
    ```
 
 ---

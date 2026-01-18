@@ -193,6 +193,8 @@ Use `←`/`→` or `Tab` keys on the pacman row to toggle between modes. Force S
 - **CachyOS**: Uses `cachyos-rate-mirrors`
 - **Standard Arch**: Uses `reflector`
 
+Mirror index operations now include improved error handling and recovery, providing clearer feedback when mirror updates encounter issues.
+
 Use `Space` to toggle items and `Enter` to execute the selected actions.
 
 **AUR update behavior**:
@@ -447,6 +449,7 @@ Search pane:
 - Normal mode: `h`/`l` to extend select, `d` to delete, `j`/`k` to move list selection, `Shift+Del` to clear
 - Normal mode menus: `Shift+C` (Config), `Shift+O` (Options), `Shift+P` (Panels)
 - Normal mode actions: `Shift+S` (open Arch status), `Shift+I` (import packages), `Shift+E` (export Install list)
+  - **Import packages** (`Shift+I`): Import package names from a file. Enhanced validation now provides better error handling and prevents invalid package names from being processed, with clearer error messages for problematic entries.
 
 Recent pane:
 - Move: `j` / `k`, or ↑ / ↓
@@ -486,7 +489,7 @@ Searches for packages in both official repositories and AUR, then exits.
 pacsea -i <package1> <package2>          # or: pacsea --install <package1> <package2>
 pacsea -I <filename.txt>                 # Install from file (supports comments with #)
 ```
-Installs packages directly from the command line. Supports both official and AUR packages. The `-I` flag reads package names from a file (one per line, comments with `#` are ignored).
+Installs packages directly from the command line. Supports both official and AUR packages. The `-I` flag reads package names from a file (one per line, comments with `#` are ignored). Package import validation has been enhanced to provide better error handling and prevent invalid package names from being processed.
 
 ### Remove packages
 ```bash
