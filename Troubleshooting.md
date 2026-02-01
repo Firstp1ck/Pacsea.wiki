@@ -217,7 +217,7 @@ tail -f ~/.config/pacsea/logs/pacsea.log | grep --line-buffered -E "(WARN|ERROR|
    ```
 
 4. **Verify sudoers configuration:**
-   Ensure your user can run sudo without password (optional but recommended):
+   Ensure your user can run sudo without password (optional but recommended). Pacsea supports passwordless sudo for install, update, and downgrade: when configured, no password prompt is shown for those operations. Remove operations always ask for a password for safety. **You must also enable passwordless sudo in Pacsea settings**: set `use_passwordless_sudo = true` in `settings.conf` (Config → Settings), or it will not be used. See [Configuration](Configuration) and [How to use Pacsea](How-to-use-Pacsea#passwordless-sudo) for details.
    ```bash
    sudo visudo
    # Add line: yourusername ALL=(ALL) NOPASSWD: ALL

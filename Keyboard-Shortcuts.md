@@ -23,6 +23,8 @@ Quick reference guide for all Pacsea keyboard shortcuts, organized by context an
 | **Mark news read** | `r` (News mode) |
 | **Bookmark news item** | `Space` (News mode) |
 
+**Note:** Enter and numpad Enter (keypad Enter) both work for submit/confirm in search, modals, and the password prompt.
+
 ---
 
 ## Global Shortcuts

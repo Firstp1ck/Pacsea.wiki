@@ -12,6 +12,9 @@ For usage examples and workflows, see [How to use Pacsea](How-to-use-Pacsea). Fo
 - Development preference: repo `config/` files are preferred while running with `cargo run`
 - On first run, Pacsea creates all three config files and appends any missing known keys non‑destructively
 
+### Editing config files
+When you open a config file from the TUI (Config menu → choose settings, theme, or keybinds to edit), Pacsea uses your `VISUAL` or `EDITOR` environment variable to open it in your preferred editor. If both are set, `VISUAL` takes precedence. This applies to `settings.conf`, `theme.conf`, and `keybinds.conf`.
+
 ### Format
 - Lines: `key = value`
 - Comments: lines starting with `#` or `//`
@@ -47,6 +50,7 @@ The loader reports precise issues with line numbers and suggestions:
 
 **Behavior**:
 - `app_dry_run_default` — `true`/`false`; default dry‑run behavior at startup
+- `use_passwordless_sudo` — `true`/`false`; when `true`, Pacsea uses passwordless sudo for install, update, and downgrade (no password prompt) if your system is configured for it (default: `false`). **You must set this in settings** for Pacsea to skip the password prompt; configuring sudoers alone is not enough. Remove operations always require a password for safety. See [How to use Pacsea](How-to-use-Pacsea#passwordless-sudo) and [Troubleshooting](Troubleshooting) for sudoers setup.
 - `sort_mode` — `alphabetical` | `aur_popularity` | `best_matches`
 - `show_recent_pane`, `show_install_pane`, `show_keybinds_footer` — pane/footer visibility
 - `search_startup_mode` — `true`/`false`; when `true`, starts in normal mode (default: `false`, starts in insert mode)

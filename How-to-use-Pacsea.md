@@ -63,7 +63,11 @@ Install behavior:
   - **For Remove actions**: Inspect reverse dependencies (packages that depend on what you're removing), affected services, and files that will be removed
 - If any AUR package is present, Pacsea installs the whole queue via your AUR helper (prefers `paru`, falls back to `yay`).
 - Otherwise, official packages are installed with `sudo pacman -S --needed --noconfirm`.
+- **Password prompts and passwordless sudo**: See [Passwordless sudo](#passwordless-sudo) below.
 - In `--dry-run`, Pacsea prints the exact commands instead of making changes.
+
+**Passwordless sudo**  
+Install, update, and downgrade operations may prompt for your sudo password. To use passwordless sudo (no prompt for those operations), you must **enable it in Pacsea settings**: set `use_passwordless_sudo = true` in `settings.conf` (Config → Settings to edit), and have passwordless sudo configured on the system (e.g. via sudoers). Remove operations always require a password for safety. To configure sudoers, see [Troubleshooting](Troubleshooting).
 
 Install logging:
 - A timestamped `install_log.txt` is written under the XDG state dir.
@@ -447,7 +451,7 @@ Search pane:
 - Install selected: Enter
 - Toggle Normal/Insert: Esc / `i`
 - Normal mode: `h`/`l` to extend select, `d` to delete, `j`/`k` to move list selection, `Shift+Del` to clear
-- Normal mode menus: `Shift+C` (Config), `Shift+O` (Options), `Shift+P` (Panels)
+- Normal mode menus: `Shift+C` (Config), `Shift+O` (Options), `Shift+P` (Panels). From the Config menu you can open settings, theme, or keybinds for editing in your preferred editor (`VISUAL` or `EDITOR`). See [Configuration](Configuration#editing-config-files) for details.
 - Normal mode actions: `Shift+S` (open Arch status), `Shift+I` (import packages), `Shift+E` (export Install list)
   - **Import packages** (`Shift+I`): Import package names from a file. Enhanced validation now provides better error handling and prevents invalid package names from being processed, with clearer error messages for problematic entries.
 
