@@ -118,6 +118,8 @@ Enter Normal mode by pressing `Esc` in the search pane. This mode provides effic
 | `i` | Switch to Insert mode |
 | `Esc` | Stay in Normal mode (defocuses if needed) |
 
+**Mouse — Results title bar:** Click repository chips (for example [AUR], [core], [extra], [multilib], and optional badges such as [EOS], [CachyOS], [BlackArch] when present) to toggle which sources appear in the results list. Artix uses a dropdown; other optional official chips are simple on/off toggles. See [How to use Pacsea — BlackArch repository](How-to-use-Pacsea#blackarch-repository).
+
 ---
 
 ## Recent Pane

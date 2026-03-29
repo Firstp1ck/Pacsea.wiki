@@ -126,6 +126,43 @@ tail -f ~/.config/pacsea/logs/pacsea.log | grep --line-buffered -E "(WARN|ERROR|
 
 ## Common Issues and Solutions
 
+### BlackArch packages or filter chip missing
+
+**Symptoms:**
+- BlackArch packages never appear in search, or the **[BlackArch]** chip is absent from the Results title bar while you expect BlackArch on your system.
+
+**What to know:**
+- Pacsea only **consumes** an already-configured BlackArch mirror. It does not add `[blackarch]` to `/etc/pacman.conf` or install keys.
+
+**Checks:**
+
+1. **Repo enabled in pacman**
+   ```bash
+   grep -E '^\[blackarch\]' /etc/pacman.conf
+   ```
+   If there is no `[blackarch]` section, follow [BlackArch’s install instructions](https://blackarch.org/downloads.html) first.
+
+2. **Database sync and list output**
+   ```bash
+   sudo pacman -Sy
+   pacman -Sl blackarch | head
+   ```
+   If this prints nothing (or errors), Pacsea’s official index merge has no BlackArch data—fix mirror/sync issues with pacman first.
+
+3. **Case and name**
+   - Pacsea recognizes the repository name **`blackarch`** (matching is case-insensitive). Custom section names that are not the expected repo id may not be classified as BlackArch.
+
+4. **Debug logging**
+   ```bash
+   RUST_LOG=pacsea=debug pacsea --dry-run
+   ```
+   Then search for a known BlackArch package and inspect `~/.config/pacsea/logs/pacsea.log` if results still look wrong.
+
+**Expected behavior once configured:**
+- BlackArch packages appear alongside other official repos, labeled **BlackArch**, with a clickable **[BlackArch]** filter chip (default: visible/on, like other optional official filters).
+
+---
+
 ### AUR Search Errors
 
 **Symptoms:**
@@ -332,6 +369,11 @@ tail -f ~/.config/pacsea/logs/pacsea.log | grep --line-buffered -E "(WARN|ERROR|
    - Comments (lines starting with `#`) are automatically ignored
    - Invalid entries are now caught earlier with clearer error messages
 
+7. **Theme file incomplete, empty, or colors fail at startup:**
+   - **Current behavior:** Before the first theme draw, Pacsea migrates legacy layouts when needed, then **repairs** the active theme file: missing palette colors are appended from built-in defaults; a missing or zero-byte file gets the full default skeleton. The path rules match normal loading (see [Configuration](Configuration#locations-and-precedence) and [Startup: migration and automatic key completion](Configuration#startup-migration-and-automatic-key-completion)).
+   - Open `theme.conf` after a repair—you may see a trailing section starting with `# Missing theme keys added automatically`. You can edit those lines or replace them with your own theme; press `Ctrl+R` afterward to reload the theme in the TUI.
+   - If problems **continue**, the file may contain **duplicates**, **invalid colors**, or **permission** issues. Check `ls -l ~/.config/pacsea/theme.conf`, free disk space, and run `pacsea --verbose` (or `RUST_LOG=pacsea=debug pacsea`) while reading `~/.config/pacsea/logs/pacsea.log`. The config loader reports **line numbers** for parse errors—fix those manually; they are not auto-corrected.
+
 ---
 
 ### Display/UI Issues
@@ -394,7 +436,7 @@ tail -f ~/.config/pacsea/logs/pacsea.log | grep --line-buffered -E "(WARN|ERROR|
 
 3. **Reduce search scope:**
    - Use more specific search terms
-   - Filter by repository badges
+   - Narrow results with repository chips in the Results title bar (core/extra/multilib/AUR and optional badges such as [BlackArch] when that repo is indexed)
 
 4. **Disable unnecessary features:**
    Edit `~/.config/pacsea/settings.conf`:

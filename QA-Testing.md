@@ -182,8 +182,18 @@ Common testing areas include:
 - System update flows
 - Error handling
 - Edge cases
+- **BlackArch (if `[blackarch]` is configured):** After `cargo run -- --dry-run`, confirm the official index loads without errors; search for a known BlackArch package (e.g. a tool you know is only in BlackArch); verify the **BlackArch** label on rows; confirm the **[BlackArch]** chip appears in the Results title bar and toggles visibility on click; open Preflight for an install that pulls BlackArch deps and check badge coloring. On a system **without** BlackArch, confirm there is no chip and behavior matches mainline Arch/EOS/CachyOS expectations.
 
 For specific feature testing, check for PR documentation files in `dev/PR/` directory.
+
+### Configuration startup repair (optional)
+
+When testing branches that touch theme or settings loading:
+
+1. **Backup** `~/.config/pacsea/` (or use a throwaway user / `HOME` in a test environment).
+2. **Partial `theme.conf`:** Replace `theme.conf` with a minimal file (for example one valid line like `base = #111111`), start Pacsea, confirm the TUI loads. Inspect `theme.conf` afterward—missing palette keys should be appended (see [Configuration](Configuration#startup-migration-and-automatic-key-completion)).
+3. **Empty `theme.conf`:** Truncate `theme.conf` to zero bytes or delete it; on next start, Pacsea should recreate a full default skeleton.
+4. **`--dry-run`:** Config files may still be updated on startup; use a copy of your config dir if you must not touch production files.
 
 ### Troubleshooting
 
@@ -200,6 +210,7 @@ For specific feature testing, check for PR documentation files in `dev/PR/` dire
 - Check terminal emulator availability
 - Verify `pacman` is in PATH
 - Run with debug logging: `RUST_LOG=pacsea=debug cargo run`
+- If the log mentions theme or config parse errors, open `~/.config/pacsea/theme.conf` and fix reported lines (duplicates, invalid colors). For expected auto-repair behavior, see [Configuration](Configuration#startup-migration-and-automatic-key-completion) and [Troubleshooting](Troubleshooting#configuration-issues)
 
 **AUR operations don't work:**
 - Verify `paru` or `yay` is installed and in PATH

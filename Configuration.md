@@ -10,7 +10,25 @@ For usage examples and workflows, see [How to use Pacsea](How-to-use-Pacsea). Fo
   - `theme.conf` — colors and styling
   - `keybinds.conf` — keyboard shortcuts for all actions
 - Development preference: repo `config/` files are preferred while running with `cargo run`
-- On first run, Pacsea creates all three config files and appends any missing known keys non‑destructively
+- **Theme path resolution** (which file is loaded and which file is repaired on startup) uses the same rules: prefer `theme.conf` under your Pacsea config directory, then legacy combined `pacsea.conf` locations where applicable (see startup section below).
+
+### Startup: migration and automatic key completion
+
+Before the UI initializes the theme (including optional terminal color queries), Pacsea runs a short **config preflight** on every launch:
+
+1. **Legacy migration** — If you still have an older single-file `pacsea.conf` layout, it is split into `theme.conf`, `settings.conf`, and `keybinds.conf` when needed.
+2. **Theme completeness** — The active theme file is brought up to a full palette:
+   - If `theme.conf` is **missing or empty**, the full default theme skeleton is written.
+   - If the file exists but is **missing required color roles**, Pacsea appends default lines from the built-in skeleton. Appended blocks are marked with a comment line (`# Missing theme keys added automatically`) so you can find them in an editor.
+   - Repair uses the **same path** as normal theme loading, so what you see on disk matches what the app reads.
+3. **Settings refresh** — Settings are re-read from disk after migration/theme repair.
+4. **Settings key ensure** — Any missing known keys in `settings.conf` are appended non-destructively (same idea as before, but after the above steps so values stay consistent).
+
+**What this means for you**
+
+- You can keep a **minimal** `theme.conf` (even a single color line) and Pacsea will still start with a coherent full theme; customize or delete the auto-added lines whenever you like.
+- **Invalid syntax**, **duplicate keys**, and **bad color values** are **not** auto-fixed—the loader still reports those with line numbers (see [Validation and diagnostics](#validation-and-diagnostics)). Only *missing* valid keys are filled in.
+- **`--dry-run`** does not skip this disk repair; it only avoids package-changing commands. Config files may still be updated so the TUI can render.
 
 ### Editing config files
 When you open a config file from the TUI (Config menu → choose settings, theme, or keybinds to edit), Pacsea uses your `VISUAL` or `EDITOR` environment variable to open it in your preferred editor. If both are set, `VISUAL` takes precedence. This applies to `settings.conf`, `theme.conf`, and `keybinds.conf`.
@@ -121,6 +139,10 @@ When you change sorting from the UI, Pacsea persists `sort_mode` back to `settin
 ### Pane visibility persistence
 Toggling the Recent/Install panes or the Keybinds footer from the UI persists `show_recent_pane`, `show_install_pane`, `show_keybinds_footer` to `settings.conf`.
 
+### Results title bar filters (optional official repos)
+
+Repository chips in the **Results** title (for example **[BlackArch]**, **[EOS]**, **[CachyOS]**, **[Artix]**) are **session UI toggles**: they are not separate keys in `settings.conf`. They appear only when Pacsea’s official index actually contains packages from that source (e.g. after `[blackarch]` is enabled and databases are synced—see [How to use Pacsea — BlackArch repository](How-to-use-Pacsea#blackarch-repository)). Default visibility for new sessions follows the app’s built-in defaults (optional official filters start enabled). For sort order and persisted behavior keys, see **Behavior** (`sort_mode`, etc.) above.
+
 ### Keybindings (`keybinds.conf`)
 
 For a complete reference of all keyboard shortcuts and their usage, see the [Keyboard Shortcuts](Keyboard-Shortcuts) wiki page.
@@ -228,6 +250,8 @@ Recognized aliases (compatibility):
 
 ### Theme keys (`theme.conf`)
 
+The renderer expects a **complete set** of palette roles (16 canonical colors). Preferred and legacy alias names in your file all map to those roles. If any role is missing after parsing, Pacsea adds defaults **on startup** before the first theme load (see [Startup: migration and automatic key completion](#startup-migration-and-automatic-key-completion)).
+
 Preferred names (with legacy aliases in parentheses):
 - Background: `background_base` (`base`, `background`), `background_mantle` (`mantle`), `background_crust` (`crust`)
 - Surfaces: `surface_level1` (`surface1`, `surface_1`), `surface_level2` (`surface2`, `surface_2`)
@@ -258,7 +282,7 @@ semantic_error   = #f38ba8
 The `theme.conf` file includes commented examples for alternative themes (Light, Tokyo Night, Nord, Dracula) that you can uncomment and use.
 
 ### Persistence and auto‑append
-On startup, Pacsea appends any missing known keys to all three config files (non‑destructive) so you always have a complete, self‑documenting config.
+In addition to the **theme repair** step in [Startup: migration and automatic key completion](#startup-migration-and-automatic-key-completion), Pacsea continues to **append** any missing known keys to the config files (non‑destructive) where applicable—so `settings.conf`, `keybinds.conf`, and the theme file stay aligned with new app versions without wiping your comments or custom values.
 
 ### Troubleshooting configuration
 - If you see an alert about unknown/missing/duplicate keys, check the reported line numbers and fix the entries.

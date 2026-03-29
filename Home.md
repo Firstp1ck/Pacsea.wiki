@@ -12,6 +12,7 @@ Fast TUI for searching, inspecting, and queueing pacman/AUR packages on Arch Lin
 - **Persistent lists**: Recent searches and Install list are saved
 - **Installed‑only mode**: Review and remove installed packages safely (configurable filter mode: leaf only or all explicit)
 - **Package downgrade**: Downgrade installed packages to previous versions using the `downgrade` tool
+- **BlackArch (optional official repo)**: When the `blackarch` repository is already enabled in pacman, Pacsea indexes those packages with the other official repos, shows a **BlackArch** label, and provides a title-bar filter chip—same interaction pattern as EndeavourOS/CachyOS optional badges. Pacsea does not install or configure the BlackArch repo; you set that up yourself
 - **Distro-aware updates**: Automatic detection and use of appropriate mirror tools for Manjaro, EndeavourOS, CachyOS, Artix, and standard Arch
 - **Helpful tools**: System update dialog with distro-aware mirror management and Arch News popup
 - **Announcements**: Version-specific and remote announcements shown at startup with clickable URLs and persistent read status
@@ -19,6 +20,7 @@ Fast TUI for searching, inspecting, and queueing pacman/AUR packages on Arch Lin
 - **Preflight modal**: Inspect dependencies, files, config conflicts, and optionally run AUR security scans before installs/removals. For Remove actions, review reverse dependencies and affected services
 - **CLI Commands**: Manage packages from the command line without launching the TUI (search, install, remove, update, list, news, clear cache)
 - **Multi-language support**: Available locales include en-US, de-DE, hu-HU (more coming soon)
+- **Resilient configuration**: On each start, migrates legacy single-file configs when needed and fills missing theme colors and settings keys from defaults so the TUI always has a complete theme—see [Configuration](Configuration#startup-migration-and-automatic-key-completion)
 
 ### Installation
 - **Stable (prebuilt)**: `paru -S pacsea-bin` or `yay -S pacsea-bin`

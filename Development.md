@@ -175,11 +175,11 @@ tail -100 ~/.config/pacsea/logs/pacsea.log
 - **`src/app/`**: Application runtime, event loop, state management
 - **`src/events/`**: Event handling (keyboard, mouse, modals, install operations)
 - **`src/ui/`**: UI rendering components (panes, modals, widgets)
-- **`src/logic/`**: Business logic (preflight, dependency resolution, package operations)
+- **`src/logic/`**: Business logic (preflight, dependency resolution, package operations; `logic/distro.rs` maps repo names to filter toggles and display labels, including BlackArch)
 - **`src/state/`**: Application state types and management
 - **`src/theme/`**: Theme and configuration management
 - **`src/i18n/`**: Internationalization and localization
-- **`src/index/`**: Package index management
+- **`src/index/`**: Package index management (including optional official repositories such as BlackArch when `[blackarch]` is present in pacman—see `index/distro.rs` for `is_blackarch_repo` / `blackarch_repo_names`, and `index/fetch.rs` for merge behavior)
 - **`src/install/`**: Package installation and removal logic
 - **`src/sources/`**: Package source management (AUR, official repos)
 
@@ -187,7 +187,7 @@ tail -100 ~/.config/pacsea/logs/pacsea.log
 
 Pacsea uses an async event-driven architecture:
 
-1. **Initialization**: Loads config, caches, locale system
+1. **Initialization**: Runs config preflight (legacy migration, theme key ensure, settings reload and key ensure), then loads theme, caches, and locale—theme resolution happens after disk repair so partial `theme.conf` files do not break first paint
 2. **Event Loop**: `tokio::select!` handles multiple async channels concurrently
 3. **Background Workers**: Async workers handle search, analysis, and updates
 4. **State Management**: Centralized state with reactive updates
@@ -219,6 +219,12 @@ RUST_TEST_THREADS=1 cargo test
 - Tests should be deterministic and not rely on external state
 - Use `--dry-run` in tests that would modify the system
 - For bug fixes: create failing tests first, then fix the issue
+
+**Optional official repos (e.g. BlackArch):**
+- Classification and label routing are covered by unit tests in `src/index/distro.rs` and `src/logic/distro.rs`.
+- Optional-repo detection for the Results title bar is tested in `src/ui/results/utils.rs` (e.g. BlackArch present vs absent in the official source list).
+- UI i18n fixtures must include the `app.results.filters.blackarch` key where other filter strings are initialized (tests will fail if it is missing).
+- Manual QA with a real BlackArch mirror: see [QA Testing](QA-Testing) and the PR notes under `dev/PR/` for the feature branch.
 
 ## Building
 

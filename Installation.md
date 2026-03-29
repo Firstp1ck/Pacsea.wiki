@@ -1,5 +1,7 @@
 
-Comprehensive installation options for Pacsea on Arch Linux (and derivatives): prerequisites, AUR helpers, stable/gIT packages, building from source, clipboard support, and verification.
+Comprehensive installation options for Pacsea on Arch Linux (and derivatives): prerequisites, AUR helpers, stable/git packages, building from source, clipboard support, and verification.
+
+**BlackArch users:** If you use Arch (or an Arch-based system) with the **[blackarch]** repository already configured in pacman, Pacsea will pick up those packages in search and show a **[BlackArch]** filter in the Results title bar. Pacsea does **not** install or enable BlackArch for you—set up the repo separately, then install Pacsea as below.
 
 ### Prerequisites
 - Arch Linux (or derivative) with `pacman`
@@ -159,6 +161,7 @@ Config initialization:
   - `settings.conf` — app behavior (layout, defaults, visibility, scans, news, etc.)
   - `theme.conf` — colors and styling
   - `keybinds.conf` — keyboard shortcuts for all actions
+- **Every time you start Pacsea**, the app also **migrates** older combined `pacsea.conf` layouts when present and **repairs** incomplete configs: missing theme palette entries are appended from defaults (or the whole default theme is written if `theme.conf` is empty/missing), and missing settings keys are added—**before** the theme is applied. That avoids broken startups when you upgrade or hand-edit only part of a file. Details: [Configuration](Configuration#startup-migration-and-automatic-key-completion).
 - During development, repo `config/` files take precedence.
 - For complete configuration documentation, see [Configuration](Configuration).
 

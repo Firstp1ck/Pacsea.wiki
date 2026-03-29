@@ -1,8 +1,6 @@
 
 A practical, step‑by‑step guide for getting productive with Pacsea’s keyboard‑first TUI on Arch Linux.
 
-### 
-
 ## Quick start workflow
 
 1) Start typing to search. With an empty query, Pacsea shows the official index (after the first refresh).
@@ -17,9 +15,17 @@ Tips:
 
 ---
 
+## Configuration files (quick reference)
+
+- **Where:** `~/.config/pacsea/` by default, or `$XDG_CONFIG_HOME/pacsea/`. Three files: `settings.conf` (behavior), `theme.conf` (colors), `keybinds.conf` (shortcuts). Full reference: [Configuration](Configuration).
+- **Every launch:** Pacsea runs **migration and repair** before the UI paints: old single-file `pacsea.conf` setups are split when needed; **missing theme colors** are filled from defaults (empty `theme.conf` gets the full default theme); **missing settings keys** are appended. You can start from a tiny `theme.conf` and still get a complete palette—see [Startup: migration and automatic key completion](Configuration#startup-migration-and-automatic-key-completion).
+- **While the app is open:** `theme.conf` changes need **`Ctrl+R`** to reload. `settings.conf` and `keybinds.conf` are read from disk when used—see [Live reload](Configuration#live-reload).
+
+---
+
 ## Searching effectively
 
-- Unified search: Pacsea queries both official repositories and the AUR.
+- Unified search: Pacsea queries official repositories (including optional ones indexed by pacman, such as **BlackArch** when `[blackarch]` is enabled) and the AUR.
 - Debounced typing keeps search snappy.
 - Prefetching: details for the first few results are prefetched to reduce latency in the Package Info pane.
 
@@ -32,7 +38,7 @@ Tips:
 
 Sorting and filters:
 - Click "Sort ▾" in the Results title to switch between Best matches (relevance), AUR popularity, or Alphabetical (Pacman‑first).
-- Toggle repo visibility by clicking badges: [AUR], [core], [extra], [multilib], [EOS].
+- Toggle repo visibility by clicking badges in the Results title bar: [AUR], [core], [extra], [multilib], and—when your system exposes them—optional official sources such as [EOS], [CachyOS], [Artix], and **[BlackArch]** (see [BlackArch repository](#blackarch-repository) below). Artix uses a dropdown; BlackArch, EOS, and CachyOS use simple on/off chips that appear only when those repos are present in the index.
 
 **AUR package status markings**:
 - **[OOD]** - Out-of-date packages flagged by maintainers (displayed in red)
@@ -42,6 +48,25 @@ Sorting and filters:
 
 Focused details:
 - The Package Info pane reflects the selection in your currently focused pane (Results, Recent, or Install/Remove).
+
+---
+
+## BlackArch repository
+
+Pacsea treats the **BlackArch** community repository as an optional **official** source once it is configured in pacman—not as part of the AUR.
+
+**What Pacsea does**
+- **Indexes** BlackArch packages together with core, extra, multilib, and other optional official mirrors you have enabled (via the same official index path Pacsea already uses).
+- **Labels** those packages with a **BlackArch** repo label in results and related UI.
+- **Filter chip**: When BlackArch packages are present in the loaded official index, a **[BlackArch]** chip appears in the Results title bar. Click it to show or hide BlackArch results, like the EndeavourOS and CachyOS optional chips (not a dropdown).
+- **Preflight**: In install/remove preflight views, BlackArch dependencies are highlighted with the same “special optional repo” badge treatment as other recognized optional official sources where applicable.
+
+**What Pacsea does not do**
+- **No bootstrap**: Pacsea does not add the BlackArch repo to `pacman.conf`, install the BlackArch keyring, or run BlackArch setup scripts. Configure BlackArch using the [official BlackArch documentation](https://blackarch.org/downloads.html) (or your distro’s instructions) first.
+- **No AUR helper changes**: `paru` / `yay` behavior is unchanged; BlackArch is handled through pacman’s official package lists.
+
+**If the chip or packages are missing**
+- Confirm the repo is enabled and synced, for example: `grep -E '^\[blackarch\]' /etc/pacman.conf` and `sudo pacman -Sy`. If `pacman -Sl blackarch` returns nothing or the repo is absent, Pacsea has nothing to merge into the index and the chip will not appear—this is expected.
 
 Find within lists:
 - Recent pane and Install/Remove pane support in‑pane find with `/` then Enter=next, Esc=cancel.
