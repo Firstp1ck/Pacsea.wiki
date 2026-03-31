@@ -68,7 +68,12 @@ The loader reports precise issues with line numbers and suggestions:
 
 **Behavior**:
 - `app_dry_run_default` — `true`/`false`; default dry‑run behavior at startup
-- `use_passwordless_sudo` — `true`/`false`; when `true`, Pacsea uses passwordless sudo for install, update, and downgrade (no password prompt) if your system is configured for it (default: `false`). **You must set this in settings** for Pacsea to skip the password prompt; configuring sudoers alone is not enough. Remove operations always require a password for safety. See [How to use Pacsea](How-to-use-Pacsea#passwordless-sudo) and [Troubleshooting](Troubleshooting) for sudoers setup.
+- `use_passwordless_sudo` — `true`/`false`; legacy opt-in switch for passwordless privileged operations when using sudo. (New installs should prefer `auth_mode` + `privilege_tool` below for clearer behavior.)
+- `privilege_tool` — `auto` | `sudo` | `doas`; which privilege escalation tool to use for install/remove/downgrade (default: `auto`). `auto` prefers `doas` when available and falls back to `sudo`.
+- `auth_mode` — `prompt` | `passwordless_only` | `interactive`; how Pacsea authenticates before privileged operations (default: `prompt`):
+  - `prompt`: Pacsea captures a password and pipes it to the tool when supported.
+  - `passwordless_only`: only proceeds without prompting when passwordless execution is available.
+  - `interactive`: hands off to the terminal so the privilege tool handles PAM prompts directly (including fingerprint via fprintd, when configured).
 - `sort_mode` — `alphabetical` | `aur_popularity` | `best_matches`
 - `show_recent_pane`, `show_install_pane`, `show_keybinds_footer` — pane/footer visibility
 - `search_startup_mode` — `true`/`false`; when `true`, starts in normal mode (default: `false`, starts in insert mode)

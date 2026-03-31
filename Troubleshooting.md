@@ -126,6 +126,29 @@ tail -f ~/.config/pacsea/logs/pacsea.log | grep --line-buffered -E "(WARN|ERROR|
 
 ## Common Issues and Solutions
 
+### Fingerprint / PAM prompts don’t appear (or sudo seems to hang)
+
+**Symptoms:**
+- You expect a fingerprint prompt, but Pacsea never progresses.
+- You see password prompts that don’t accept input, or authentication appears stuck.
+
+**What to know:**
+- Pacsea can either **pipe a password** to the privilege tool (`auth_mode = prompt`) or **hand off auth to the terminal** (`auth_mode = interactive`).
+- Fingerprint auth is handled by **PAM** (e.g. `pam_fprintd`) and typically works best with **interactive** mode.
+
+**Fix:**
+1. Edit `~/.config/pacsea/settings.conf` and set:
+   ```ini
+   auth_mode = interactive
+   ```
+2. If you prefer `doas`, also set:
+   ```ini
+   privilege_tool = doas
+   ```
+   and ensure OpenDoas is configured appropriately (often with `persist` in `/etc/doas.conf`) so you don’t get reprompted for every sub-command.
+
+---
+
 ### BlackArch packages or filter chip missing
 
 **Symptoms:**
@@ -246,6 +269,11 @@ tail -f ~/.config/pacsea/logs/pacsea.log | grep --line-buffered -E "(WARN|ERROR|
    ```bash
    sudo -v
    ```
+   If you use `doas`, test it instead:
+   ```bash
+   doas -n true   # passwordless check (will fail if a prompt would be required)
+   doas true      # interactive auth
+   ```
    If this fails, configure sudo properly:
    ```bash
    # Add your user to wheel group (if not already)
@@ -255,6 +283,7 @@ tail -f ~/.config/pacsea/logs/pacsea.log | grep --line-buffered -E "(WARN|ERROR|
 
 4. **Verify sudoers configuration:**
    Ensure your user can run sudo without password (optional but recommended). Pacsea supports passwordless sudo for install, update, and downgrade: when configured, no password prompt is shown for those operations. Remove operations always ask for a password for safety. **You must also enable passwordless sudo in Pacsea settings**: set `use_passwordless_sudo = true` in `settings.conf` (Config → Settings), or it will not be used. See [Configuration](Configuration) and [How to use Pacsea](How-to-use-Pacsea#passwordless-sudo) for details.
+   If you want fingerprint/PAM prompts, prefer `auth_mode = interactive` (see above).
    ```bash
    sudo visudo
    # Add line: yourusername ALL=(ALL) NOPASSWD: ALL

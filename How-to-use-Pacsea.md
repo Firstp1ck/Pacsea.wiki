@@ -87,12 +87,18 @@ Install behavior:
   - **For Install actions**: Inspect dependencies and files that will be installed, review config conflicts, and for AUR packages, press S to run security scans before installing
   - **For Remove actions**: Inspect reverse dependencies (packages that depend on what you're removing), affected services, and files that will be removed
 - If any AUR package is present, Pacsea installs the whole queue via your AUR helper (prefers `paru`, falls back to `yay`).
-- Otherwise, official packages are installed with `sudo pacman -S --needed --noconfirm`.
+- Otherwise, official packages are installed with `pacman -S --needed --noconfirm` via your configured privilege tool (`privilege_tool = auto|sudo|doas`).
 - **Password prompts and passwordless sudo**: See [Passwordless sudo](#passwordless-sudo) below.
 - In `--dry-run`, Pacsea prints the exact commands instead of making changes.
 
 **Passwordless sudo**  
-Install, update, and downgrade operations may prompt for your sudo password. To use passwordless sudo (no prompt for those operations), you must **enable it in Pacsea settings**: set `use_passwordless_sudo = true` in `settings.conf` (Config → Settings to edit), and have passwordless sudo configured on the system (e.g. via sudoers). Remove operations always require a password for safety. To configure sudoers, see [Troubleshooting](Troubleshooting).
+Install, update, and downgrade operations may require authentication. Pacsea supports multiple modes:
+
+- **Interactive (fingerprint-friendly)**: set `auth_mode = interactive` to let `sudo`/`doas` handle PAM prompts directly in the terminal (including fingerprint via fprintd, when configured).
+- **Passwordless-only**: set `auth_mode = passwordless_only` to only proceed when passwordless execution is available (no password prompt UI).
+- **Legacy passwordless sudo opt-in**: `use_passwordless_sudo = true` (older switch; still supported when using sudo).
+
+Choose the privilege tool with `privilege_tool = auto|sudo|doas` in `settings.conf`. For system setup (sudoers / doas.conf), see [Troubleshooting](Troubleshooting).
 
 Install logging:
 - A timestamped `install_log.txt` is written under the XDG state dir.
