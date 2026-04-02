@@ -15,6 +15,7 @@ Fast TUI for searching, inspecting, and queueing pacman/AUR packages on Arch Lin
 - **BlackArch (optional official repo)**: When the `blackarch` repository is already enabled in pacman, Pacsea indexes those packages with the other official repos, shows a **BlackArch** label, and provides a title-bar filter chip—same interaction pattern as EndeavourOS/CachyOS optional badges. Pacsea does not install or configure the BlackArch repo; you set that up yourself
 - **Distro-aware updates**: Automatic detection and use of appropriate mirror tools for Manjaro, EndeavourOS, CachyOS, Artix, and standard Arch
 - **Helpful tools**: System update dialog with distro-aware mirror management and Arch News popup
+- **AUR package voting (SSH)**: Vote/unvote AUR packages directly from search results with confirmation modal, live vote-state awareness, and guided SSH setup helper
 - **Announcements**: Version-specific and remote announcements shown at startup with clickable URLs and persistent read status
 - **TUI Optional Deps**: Install and verify recommended helper tools directly from a dedicated view with environment-aware defaults
 - **Preflight modal**: Inspect dependencies, files, config conflicts, and optionally run AUR security scans before installs/removals. For Remove actions, review reverse dependencies and affected services

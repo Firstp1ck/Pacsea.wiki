@@ -48,6 +48,7 @@ Sorting and filters:
 
 Focused details:
 - The Package Info pane reflects the selection in your currently focused pane (Results, Recent, or Install/Remove).
+- **AUR vote/unvote shortcut**: press `Ctrl+E` on a selected AUR package to open a confirmation modal. Pacsea chooses Vote vs Unvote automatically from cached live vote-state.
 
 ---
 
@@ -188,6 +189,33 @@ Pacsea includes a comprehensive security scanning workflow for AUR packages:
 
 **VirusTotal API Setup**: Configure your VirusTotal API key directly from the Optional Deps modal. Press Enter on the "Security: VirusTotal API" entry to open the API key page, then paste and save your key. Alternatively, you can set `virustotal_api_key` in `settings.conf` (see [Configuration](Configuration#virustotal)).
 
+---
+
+## AUR voting via SSH
+
+Pacsea supports voting and unvoting AUR packages directly from the Results list through an SSH-based flow.
+
+**Requirements**:
+- Your SSH public key must be added to your AUR account: <https://aur.archlinux.org/account>
+- A working SSH client (`ssh` by default, configurable)
+- A selected AUR package in Results
+
+**How to use**:
+1. Select an AUR package in the Results pane.
+2. Press `Ctrl+E`.
+3. Review the confirmation modal (Pacsea automatically picks **vote** or **unvote** based on cached state).
+4. Confirm with `Enter` (or cancel with `Esc`).
+
+**Guided SSH setup helper**:
+- Open **Options → Optional Deps** and select `aur-ssh-setup`.
+- The setup modal guides you through creating/updating the required `~/.ssh/config` host block for AUR voting.
+- If an existing block is detected, Pacsea shows an overwrite confirmation before writing.
+- After setup, the Optional Deps status row refreshes automatically.
+
+**Notes**:
+- If your AUR server-side endpoint does not support vote-state lookup, Pacsea degrades gracefully and still allows vote/unvote actions.
+- In `--dry-run`, mutating vote actions are not executed.
+
 ## TUI Optional Deps
 
 Options → "Optional Deps" opens a dedicated view to install and verify recommended helper tools:
@@ -204,6 +232,7 @@ Options → "Optional Deps" opens a dedicated view to install and verify recomme
   - Mirror updaters (reflector, pacman-mirrors, eos-rankmirrors, cachyos-rate-mirrors)
   - AUR helpers (paru, yay)
   - Security utilities (ClamAV, Trivy, Semgrep, ShellCheck, VirusTotal API setup, aur-sleuth)
+  - AUR SSH helper (`aur-ssh-setup`) for vote/unvote setup
   - Package downgrade (downgrade)
 
 The modal blocks main UI interactions to prevent accidental clicks/keys while configuring.

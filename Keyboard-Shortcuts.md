@@ -16,6 +16,7 @@ Quick reference guide for all Pacsea keyboard shortcuts, organized by context an
 | **Exit** | `Ctrl+Q` |
 | **Toggle PKGBUILD** | `Ctrl+X` |
 | **Toggle Comments** | `Ctrl+T` |
+| **AUR vote/unvote** | `Ctrl+E` (selected AUR package) |
 | **Switch panes** | `Tab`, `←`, `→` |
 | **Change sort** | `Shift+Tab` |
 | **Add to queue** | `Space` |
@@ -65,6 +66,7 @@ The search pane has two modes: **Insert mode** (default, for typing) and **Norma
 |----------|--------|
 | `Space` | Add selected package to Install list |
 | `Enter` | Install selected package (or confirm Install list if focused) |
+| `Ctrl+E` | Open AUR vote/unvote confirmation for selected AUR package |
 
 **Text editing:**
 | Shortcut | Action |
@@ -111,6 +113,7 @@ Enter Normal mode by pressing `Esc` in the search pane. This mode provides effic
 | `Shift+S` | Open Arch status page in browser |
 | `Shift+I` | Import packages list into Install list |
 | `Shift+E` | Export current Install list to file |
+| `Ctrl+E` | Open AUR vote/unvote confirmation for selected AUR package |
 
 **Mode switching:**
 | Shortcut | Action |

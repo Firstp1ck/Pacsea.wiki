@@ -122,6 +122,12 @@ The loader reports precise issues with line numbers and suggestions:
 **VirusTotal**:
 - `virustotal_api_key` — API key for VirusTotal scans (optional, can also be configured via Optional Deps modal)
 
+**AUR voting (SSH)**:
+- `aur_vote_enabled` — `true`/`false`; enables AUR vote/unvote integration in the UI (default: `true`)
+- `aur_vote_ssh_timeout_seconds` — SSH connection timeout used for vote and vote-state operations (default: `10`)
+- `aur_vote_ssh_command` — SSH binary/command to execute (default: `ssh`)
+- Requires your SSH public key on your AUR account and a valid SSH host setup (the `aur-ssh-setup` helper in Optional Deps can create/update the required config block)
+
 **Terminal**:
 - `preferred_terminal` — preferred terminal emulator binary (optional, e.g., `alacritty`, `kitty`)
 - For terminal requirements and installation, see [Installation](Installation#prerequisites)
