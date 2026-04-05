@@ -183,6 +183,7 @@ Common testing areas include:
 - Error handling
 - Edge cases
 - **BlackArch (if `[blackarch]` is configured):** After `cargo run -- --dry-run`, confirm the official index loads without errors; search for a known BlackArch package (e.g. a tool you know is only in BlackArch); verify the **BlackArch** label on rows; confirm the **[BlackArch]** chip appears in the Results title bar and toggles visibility on click; open Preflight for an install that pulls BlackArch deps and check badge coloring. On a system **without** BlackArch, confirm there is no chip and behavior matches mainline Arch/EOS/CachyOS expectations.
+- **Custom repos (`repos.conf` / Options → Repositories, Linux):** Prefer a VM. With `--dry-run`, open Repositories, toggle **Space** on a managed row, verify the printed apply plan; confirm **all-disabled** apply still produces a safe comment-only drop-in message in the plan text. On a throwaway system, run a real apply, then confirm post-apply overlap wizard only after the log completes; exercise **Esc/q** on step 0 vs migration path. Queue a mixed official+AUR install and confirm helper invocations use **`-S --aur`** for the AUR-only segment. See [How to use Pacsea — Custom repositories](How-to-use-Pacsea#custom-repositories-reposconf-and-repositories-modal).
 
 For specific feature testing, check for PR documentation files in `dev/PR/` directory.
 

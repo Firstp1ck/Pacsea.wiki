@@ -186,6 +186,26 @@ tail -f ~/.config/pacsea/logs/pacsea.log | grep --line-buffered -E "(WARN|ERROR|
 
 ---
 
+### Custom repos, Chaotic-AUR, and “wrong” AUR installs
+
+**Symptoms:**
+- You queued an **AUR** package, but **`paru`** / **`yay`** built or installed from a **sync repo** instead (e.g. Chaotic-AUR ships the same pkgname).
+- After enabling a new repo, **`pacman -Syu`** or helpers want to **replace** an AUR build with a repo build and you are unsure it is safe.
+- Overlap or “reopen Repositories” behavior seems stuck after a **failed** sudo step.
+
+**What to know:**
+- Pacsea forces **AUR-only** queue segments to use **`paru` / `yay -S --aur`** (when those helpers are used) so the helper does not satisfy the request from sync databases. **Official/sync** names still go through **`pacman`** as before.
+- If the **same name** appears as both an **AUR** row and a **sync** row in the **current** results, Pacsea shows a **one-shot warning** before continuing the AUR install path.
+- After **Repositories → Apply**, a **foreign overlap** wizard may appear when **`pacman -Qm`** names intersect the new repo’s **`pacman -Sl`** list—optional migration is always explicit (see [How to use Pacsea — Custom repositories](How-to-use-Pacsea#custom-repositories-reposconf-and-repositories-modal)).
+- A **failed** privileged finish clears pending overlap and “resume Repositories” state so you do not get ghost wizards.
+
+**Checks:**
+1. Confirm helper and pacman are on `PATH` (`which paru yay pacman`).
+2. Reproduce with `pacsea --dry-run` to inspect printed commands.
+3. Inspect `~/.config/pacsea/repos.conf` and `/etc/pacman.d/pacsea-repos.conf` after apply (and pacman.conf Include markers) if sync behavior surprises you.
+
+---
+
 ### AUR Search Errors
 
 **Symptoms:**

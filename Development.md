@@ -173,9 +173,9 @@ tail -100 ~/.config/pacsea/logs/pacsea.log
 
 - **`src/main.rs`**: Application entry point, argument parsing, logging setup
 - **`src/app/`**: Application runtime, event loop, state management
-- **`src/events/`**: Event handling (keyboard, mouse, modals, install operations)
+- **`src/events/`**: Event handling (keyboard, mouse, modals, install operations). Custom-repo flows live under `events/modals/repositories.rs`, **`events/modals/foreign_overlap.rs`**, and install-side **`events/install/aur_dup_warn.rs`**.
 - **`src/ui/`**: UI rendering components (panes, modals, widgets)
-- **`src/logic/`**: Business logic (preflight, dependency resolution, package operations; `logic/distro.rs` maps repo names to filter toggles and display labels, including BlackArch)
+- **`src/logic/`**: Business logic (preflight, dependency resolution, package operations; `logic/distro.rs` maps repo names to filter toggles and display labels, including BlackArch). **`src/logic/repos/`** parses `repos.conf`, builds the privileged **apply plan** (`apply_plan.rs`), and detects **foreign/sync name overlap** (`foreign_overlap.rs`).
 - **`src/state/`**: Application state types and management
 - **`src/theme/`**: Theme and configuration management
 - **`src/i18n/`**: Internationalization and localization
@@ -225,6 +225,11 @@ RUST_TEST_THREADS=1 cargo test
 - Optional-repo detection for the Results title bar is tested in `src/ui/results/utils.rs` (e.g. BlackArch present vs absent in the official source list).
 - UI i18n fixtures must include the `app.results.filters.blackarch` key where other filter strings are initialized (tests will fail if it is missing).
 - Manual QA with a real BlackArch mirror: see [QA Testing](QA-Testing) and the PR notes under `dev/PR/` for the feature branch.
+
+**Pacsea-managed custom repos (`repos.conf`):**
+- Apply-plan quoting and safety: `src/logic/repos/apply_plan.rs` (and tests in that module).
+- Modal / overlap behavior: `src/events/modals/tests/` (e.g. preflight, repositories-related cases), `install::command` / `install::executor` for **`--aur`** helper command shapes.
+- User-facing behavior is documented on the wiki: [How to use Pacsea — Custom repositories](How-to-use-Pacsea#custom-repositories-reposconf-and-repositories-modal).
 
 ## Building
 

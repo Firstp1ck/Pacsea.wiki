@@ -246,6 +246,44 @@ When installing AUR packages, the Preflight modal allows you to review dependenc
 | `Enter` | Confirm and proceed with installation |
 | `Esc` | Cancel and return to main view |
 
+**AUR vs sync duplicate name:** If you queued an **AUR** result but the **same pkgname** also appears as a **sync/official** row in the current results, Pacsea may show a **one-shot warning** first: `Enter` continues, `Esc` / `q` cancels. See [How to use Pacsea — Custom repositories](How-to-use-Pacsea#custom-repositories-reposconf-and-repositories-modal).
+
+---
+
+## Repositories modal
+
+Opened from **Options → Repositories** (Linux; manages `~/.config/pacsea/repos.conf` and `/etc/pacman.d/pacsea-repos.conf`).
+
+| Shortcut | Action |
+|----------|--------|
+| `Space` | Toggle `enabled` for **managed** `[[repo]]` rows and apply (same path as `Enter` where applicable) |
+| `Enter` | Run apply plan (mirrorlists, keys, drop-in, sync; obeys `--dry-run`) |
+| `o` | Open `repos.conf` in your editor |
+| `r` | Refresh signing key for selected row (`pacman-key`, Linux) |
+| `s` | Open in-tree example for setup hints |
+| `↑` / `↓` / `j` / `k` | Move selection |
+| `PgUp` / `PgDn`, `Home` / `End` | Page / jump |
+| `Esc` / `q` | Close |
+
+**Note:** Dismissing some other modals (e.g. Preflight) can **reopen** Repositories with a fresh scan; **`r`** here is only for key refresh and does **not** set that resume behavior.
+
+---
+
+## Foreign overlap wizard (“AUR vs new repository”)
+
+Shown after a **successful** Repositories **apply** when foreign (`pacman -Qm`) package names overlap the new repo’s sync list (Linux).
+
+| Shortcut | Action |
+|----------|--------|
+| `Enter` | Advance acknowledgements (wait until the apply log indicates completion before confirming) |
+| `↑` / `↓` | Scroll package list |
+| `Esc` / `q` (first step) | Close wizard; may **disable** the repo in `repos.conf` and **re-apply** so the drop-in matches |
+| `Space` (selection step) | Toggle which packages to migrate from AUR to repo |
+| `y` (final step) | Confirm and open privileged migrate (`pacman -Rns` / `pacman -S` plan) |
+| `Esc` (later steps) | Back out of final confirm to selection |
+
+See [How to use Pacsea — Custom repositories](How-to-use-Pacsea#custom-repositories-reposconf-and-repositories-modal) (overlap wizard subsection).
+
 ---
 
 ## Scan Configuration Modal

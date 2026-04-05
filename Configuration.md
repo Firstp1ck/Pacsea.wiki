@@ -144,6 +144,18 @@ The loader reports precise issues with line numbers and suggestions:
   - `all`: Show all explicitly installed packages (including those other packages depend on, e.g., `git`, `python`, `wget`).
   - Changing this setting and reloading config (`Ctrl+R`) automatically refreshes the cache and updates results without restart.
 
+### Custom repositories (`repos.conf`, Linux)
+
+Pacsea can manage **additional pacman sync repositories** from a user-owned recipe file and a privileged drop-in:
+
+- **Recipe file:** `$XDG_CONFIG_HOME/pacsea/repos.conf` (fallback: `~/.config/pacsea/repos.conf`). TOML format with one or more `[[repo]]` tables (`name`, `enabled`, server or mirrorlist fields, optional `key_id` / `sig_level`, etc.).
+- **Applied config:** Enabled rows are written to **`/etc/pacman.d/pacsea-repos.conf`**. Pacsea also maintains managed markers in `/etc/pacman.conf` so that drop-in is included—details and safety rules are enforced in the apply plan.
+- **UI:** **Options → Repositories** merges `repos.conf` with a live pacman scan, supports **Apply** (curl mirrorlists, `pacman-key`, write drop-in, sync), and documents keys in the in-app help (F1). Full workflows: [How to use Pacsea — Custom repositories](How-to-use-Pacsea#custom-repositories-reposconf-and-repositories-modal).
+- **Indexing:** Extra `pacman -Sl` passes used to enrich the package index **skip** `[[repo]]` rows with `enabled = false`, so disabled recipes do not slow or confuse indexing.
+- **All disabled:** Apply is still valid: the managed drop-in becomes a short **comment-only** file (no enabled sections), instead of failing the plan.
+
+Example and comments: see the shipped `config/repos.conf` and `config/examples/repos_example.conf` in the [Pacsea repository](https://github.com/Firstp1ck/Pacsea).
+
 ### Sorting persistence
 When you change sorting from the UI, Pacsea persists `sort_mode` back to `settings.conf`, preserving comments.
 

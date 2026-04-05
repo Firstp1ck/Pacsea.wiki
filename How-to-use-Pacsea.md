@@ -25,7 +25,7 @@ Tips:
 
 ## Searching effectively
 
-- Unified search: Pacsea queries official repositories (including optional ones indexed by pacman, such as **BlackArch** when `[blackarch]` is enabled) and the AUR.
+- Unified search: Pacsea queries official repositories (including optional ones indexed by pacman, such as **BlackArch** when `[blackarch]` is enabled) and the AUR. Extra sync repos declared in **`repos.conf`** are merged into indexing when enabled (see [Custom repositories](#custom-repositories-reposconf-and-repositories-modal)); the Results title bar can expose a **Repos** overflow menu for related filters when applicable.
 - Debounced typing keeps search snappy.
 - Prefetching: details for the first few results are prefetched to reduce latency in the Package Info pane.
 
@@ -69,6 +69,73 @@ Pacsea treats the **BlackArch** community repository as an optional **official**
 **If the chip or packages are missing**
 - Confirm the repo is enabled and synced, for example: `grep -E '^\[blackarch\]' /etc/pacman.conf` and `sudo pacman -Sy`. If `pacman -Sl blackarch` returns nothing or the repo is absent, Pacsea has nothing to merge into the index and the chip will not appear—this is expected.
 
+---
+
+## Custom repositories (`repos.conf` and Repositories modal)
+
+Pacsea can help you maintain **extra pacman sync repositories** (third-party or internal mirrors) without hand-editing `pacman.conf` every time—on **Linux** only for the privileged apply path.
+
+### Files and scope
+
+- **Recipe:** `~/.config/pacsea/repos.conf` (or `$XDG_CONFIG_HOME/pacsea/repos.conf`). TOML with `[[repo]]` entries: `name` (pacman section name), `enabled`, and a source (`server`, `mirrorlist`, or remote `mirrorlist_url`), plus optional signing fields (`key_id`, `sig_level`). Duplicate `name` values in the file are rejected.
+- **Managed drop-in:** Successful apply writes **`/etc/pacman.d/pacsea-repos.conf`** and ensures a guarded **Include** block exists in `/etc/pacman.conf` (Pacsea only touches lines between its markers).
+- **Examples:** See the upstream `config/repos.conf` and `config/examples/repos_example.conf` in the [Pacsea repo](https://github.com/Firstp1ck/Pacsea).
+
+### Opening the modal
+
+- **Options → Repositories**, or use the **Repos** overflow control in the Results title bar when custom-repo filters are available (see in-app help).
+
+The modal merges **your `repos.conf` rows** with a **live pacman scan** (what is actually configured on disk). Use **Apply** to reconcile the managed drop-in and run the planned privileged steps (download mirrorlists, refresh keys, `pacman -Sy`, etc.). **`--dry-run`** prints the same commands without executing mutating steps.
+
+### Keys (summary)
+
+| Key | Action |
+|-----|--------|
+| **Space** | Toggle `enabled` for **Pacsea-managed** rows (Linux) and run the same apply-oriented path as **Enter** where applicable |
+| **Enter** | Run the apply plan (preview in dry-run) |
+| **o** | Open `repos.conf` in your editor (`VISUAL` / `EDITOR`) |
+| **r** | Refresh the signing key for the **selected** row (`pacman-key`, Linux) |
+| **s** | Open the in-tree example file for setup hints |
+| **↑/↓**, **j/k**, **PgUp/PgDn**, **Home/End** | Navigate the list |
+| **Esc** / **q** | Close |
+
+Full detail: [Keyboard Shortcuts — Repositories modal](Keyboard-Shortcuts#repositories-modal).
+
+### Apply behavior
+
+- **All `[[repo]]` disabled:** Apply still succeeds: the managed drop-in is written as a **short comment-only stub** (no active `Server` entries), instead of erroring.
+- **Indexing:** When building the official index, extra `pacman -Sl` work **ignores disabled** `[[repo]]` rows—so toggling a repo off does not keep costing `-Sl` passes for that name.
+- **Failed privileged run:** If a sudo/password step **fails**, Pacsea clears pending **overlap check** and **“reopen Repositories”** resume flags so stale wizards do not run afterward.
+
+### After apply: foreign overlap (AUR vs new repo)
+
+When you **enable** a repository whose sync database ships **the same package names** you already installed **as foreign/AUR** packages, updates can get confusing (helpers and sync repos may disagree on which build you want).
+
+After a **full successful** Repositories apply, Pacsea compares a **snapshot** of `pacman -Qm` from queue time with `pacman -Sl` output for the repository you added:
+
+- **Non-empty overlap:** A multi-step **“AUR vs new repository”** wizard opens (acknowledge → optional per-package migrate selection → sudo summary). Migration uses privileged `pacman` to replace selected AUR installs with the repo build; **`--dry-run`** stays respected.
+- **Empty overlap:** A short toast explains there is nothing to reconcile (or the DB did not list overlaps).
+- **Enter:** On the overlap flow, **Enter** is ignored until the **apply executor has finished** and the UI shows the log line telling you to continue—avoid confirming too early.
+- **Esc / q on the first warning step:** Can **turn off** that repository in `repos.conf` and **queue another apply** so the drop-in matches your recipe (undo path without leaving the wizard’s intent unclear).
+- If **`pacman -Sl`** fails after you removed a repo (e.g. DB gone), Pacsea treats overlap as **empty** instead of surfacing a misleading “connection” style error.
+
+### Reopening Repositories after other modals
+
+If you **dismiss** Preflight, Post-summary, the overlap wizard without migrating, or certain related alerts, Pacsea may **reopen the Repositories modal** with a **fresh pacman scan** (your row selection is restored by name). Pressing **r** in the Repositories modal for key refresh **does not** arm this resume behavior. Starting **foreign migrate** clears the pending resume.
+
+### AUR installs when a sync repo has the same name
+
+Community repos (e.g. **Chaotic-AUR**) often publish AUR-adjacent packages under the **same pkgname** as the AUR. **paru** and **yay** may otherwise satisfy an “AUR” install from sync instead of the AUR.
+
+Pacsea addresses this in two ways:
+
+1. **Queue command shape:** For mixed queues, Pacsea runs **`pacman`** for official/sync names and a **separate** helper invocation with **`paru` / `yay -S --aur`** (or equivalent) for **AUR-only** names so the helper is forced toward true AUR builds. Scan-cache priming uses the same probe shape.
+2. **One-shot warning:** If you select an **AUR** result row for install but the **same name** also appears as an **official/sync** row in the **current** combined results, Pacsea shows a **red warning** once per continuation—you can proceed with **Enter** or cancel with **Esc** / **q**.
+
+### Configuration reference
+
+See [Configuration — Custom repositories](Configuration#custom-repositories-reposconf-linux) for file location and relationship to `settings.conf`.
+
 Find within lists:
 - Recent pane and Install/Remove pane support in‑pane find with `/` then Enter=next, Esc=cancel.
 
@@ -87,8 +154,9 @@ Install behavior:
 - **Preflight modal**: By default, Pacsea shows a Preflight confirmation modal (unless `skip_preflight = true` in `settings.conf`). See [Configuration](Configuration#preflight-modal) for details. This allows you to:
   - **For Install actions**: Inspect dependencies and files that will be installed, review config conflicts, and for AUR packages, press S to run security scans before installing
   - **For Remove actions**: Inspect reverse dependencies (packages that depend on what you're removing), affected services, and files that will be removed
-- If any AUR package is present, Pacsea installs the whole queue via your AUR helper (prefers `paru`, falls back to `yay`).
-- Otherwise, official packages are installed with `pacman -S --needed --noconfirm` via your configured privilege tool (`privilege_tool = auto|sudo|doas`).
+- If the queue mixes **official/sync** and **AUR-only** names, Pacsea runs **`pacman -S`** (via your privilege tool) for the official set and a **second** helper invocation for AUR-only names using **`paru` or `yay` with `-S --aur`**, so helpers do not satisfy “AUR” picks from sync databases (relevant when third-party repos mirror AUR package names).
+- If **every** queued package is AUR, the whole queue goes through the helper (still using the **`-S --aur`** shape where applicable).
+- If **no** AUR packages are present, official packages are installed with `pacman -S --needed --noconfirm` via your configured privilege tool (`privilege_tool = auto|sudo|doas`).
 - **Password prompts and passwordless sudo**: See [Passwordless sudo](#passwordless-sudo) below.
 - In `--dry-run`, Pacsea prints the exact commands instead of making changes.
 

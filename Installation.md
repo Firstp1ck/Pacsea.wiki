@@ -3,6 +3,8 @@ Comprehensive installation options for Pacsea on Arch Linux (and derivatives): p
 
 **BlackArch users:** If you use Arch (or an Arch-based system) with the **[blackarch]** repository already configured in pacman, Pacsea will pick up those packages in search and show a **[BlackArch]** filter in the Results title bar. Pacsea does **not** install or enable BlackArch for you—set up the repo separately, then install Pacsea as below.
 
+**Optional custom sync repos:** To add third-party repositories (Chaotic-AUR, your own mirror, etc.) through Pacsea’s managed drop-in, use `~/.config/pacsea/repos.conf` and **Options → Repositories**. You still need `sudo` (or your configured privilege tool) for apply; see [How to use Pacsea — Custom repositories](How-to-use-Pacsea#custom-repositories-reposconf-and-repositories-modal) and [Configuration — repos.conf](Configuration#custom-repositories-reposconf-linux).
+
 ### Prerequisites
 - Arch Linux (or derivative) with `pacman`
 - Network access for AUR/Arch endpoints
