@@ -149,6 +149,54 @@ tail -f ~/.config/pacsea/logs/pacsea.log | grep --line-buffered -E "(WARN|ERROR|
 
 ---
 
+### Long-running operations warn about re-authentication
+
+**Symptoms:**
+- You see a warning before install/update/remove/downgrade about possible re-authentication pauses.
+- Long AUR builds or update flows pause and ask for auth again.
+
+**What to know:**
+- Pacsea now performs a readiness check for long-running privileged operations.
+- If your tool/policy likely expires credentials mid-run, a one-time warning appears so you can decide whether to continue.
+
+**Fix options:**
+1. **For sudo**: configure credential cache timeout in a dedicated sudoers drop-in:
+   ```bash
+   sudo visudo -f /etc/sudoers.d/99-pacsea-timestamp
+   # example line:
+   # Defaults timestamp_timeout=30
+   sudo chmod 0440 /etc/sudoers.d/99-pacsea-timestamp
+   ```
+2. **For doas**: configure a `persist` policy in `/etc/doas.conf` (and PAM/fingerprint stack if used on your system).
+3. Open the built-in helpers:
+   - **Options → Optional Deps → `sudo_timestamp_setup`**
+   - **Options → Optional Deps → `doas_persist_setup`**
+
+---
+
+### Doas persist setup helper says configuration is not effective
+
+**Symptoms:**
+- The `doas_persist_setup` helper still shows warnings after you edited `doas.conf`.
+
+**Checks:**
+1. Confirm syntax and ordering in `/etc/doas.conf`:
+   ```bash
+   doas -C /etc/doas.conf
+   ```
+2. Confirm your intended rule includes `persist` and matches your user/group and command scope.
+3. Re-test from terminal:
+   ```bash
+   doas -n true   # non-interactive check
+   doas true      # interactive auth check
+   ```
+4. Restart terminal sessions if your PAM/fingerprint stack was changed.
+
+**If still failing:**
+- Run Pacsea with debug logs (`pacsea --verbose`) and inspect `~/.config/pacsea/logs/pacsea.log` for readiness-check hints.
+
+---
+
 ### BlackArch packages or filter chip missing
 
 **Symptoms:**

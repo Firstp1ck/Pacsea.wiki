@@ -19,6 +19,8 @@ Fast TUI for searching, inspecting, and queueing pacman/AUR packages on Arch Lin
 - **AUR package voting (SSH)**: Vote/unvote AUR packages directly from search results with confirmation modal, live vote-state awareness, and guided SSH setup helper
 - **Announcements**: Version-specific and remote announcements shown at startup with clickable URLs and persistent read status
 - **TUI Optional Deps**: Install and verify recommended helper tools directly from a dedicated view with environment-aware defaults
+- **Privilege setup assistants**: Guided setup for `sudo` credential cache (sudoers drop-in guidance) and `doas persist` policy from startup tasks and Optional Deps
+- **Long-run auth readiness warnings**: One-time warnings before long operations when privilege settings may trigger mid-run re-authentication pauses
 - **Preflight modal**: Inspect dependencies, files, config conflicts, and optionally run AUR security scans before installs/removals. For Remove actions, review reverse dependencies and affected services
 - **CLI Commands**: Manage packages from the command line without launching the TUI (search, install, remove, update, list, news, clear cache)
 - **Multi-language support**: Available locales include en-US, de-DE, hu-HU (more coming soon)

@@ -79,7 +79,7 @@ Pacsea can help you maintain **extra pacman sync repositories** (third-party or 
 
 - **Recipe:** `~/.config/pacsea/repos.conf` (or `$XDG_CONFIG_HOME/pacsea/repos.conf`). TOML with `[[repo]]` entries: `name` (pacman section name), `enabled`, and a source (`server`, `mirrorlist`, or remote `mirrorlist_url`), plus optional signing fields (`key_id`, `sig_level`). Duplicate `name` values in the file are rejected.
 - **Managed drop-in:** Successful apply writes **`/etc/pacman.d/pacsea-repos.conf`** and ensures a guarded **Include** block exists in `/etc/pacman.conf` (Pacsea only touches lines between its markers).
-- **Examples:** See the upstream `config/repos.conf` and `config/examples/repos_example.conf` in the [Pacsea repo](https://github.com/Firstp1ck/Pacsea).
+- **Examples:** See the shipped `config/repos.conf` in the [Pacsea repo](https://github.com/Firstp1ck/Pacsea).
 
 ### Opening the modal
 
@@ -171,6 +171,28 @@ Choose the privilege tool with `privilege_tool = auto|sudo|doas` in `settings.co
 
 Install logging:
 - A timestamped `install_log.txt` is written under the XDG state dir.
+
+### Privilege setup assistants (sudo timestamp + doas persist)
+
+Pacsea includes two guided setup flows to reduce authentication interruptions during long installs/updates:
+
+- **Sudo credential cache (sudoers)**: suggests `timestamp_timeout` presets and shows safe manual steps for creating `/etc/sudoers.d/99-pacsea-timestamp` with `visudo`.
+- **Doas persist setup**: shows vetted `doas.conf` snippets and a validation checklist for `persist` policy + optional PAM/fingerprint readiness.
+
+Where to open them:
+- **Options → Optional Deps**: select `sudo_timestamp_setup` or `doas_persist_setup`
+- **Startup setup tasks**: Pacsea may surface these as recommended setup actions depending on your configured privilege tool
+
+Notes:
+- These are guidance/setup helpers; Pacsea does not silently rewrite privileged auth policy files for you.
+- `--dry-run` is respected for command execution paths; setup text and checks can still be displayed for review.
+
+### Long-run authentication warnings
+
+Before operations that may run for a long time (install/update/remove/downgrade and related privileged paths), Pacsea can show a one-time readiness warning if your current auth setup may pause mid-run for re-authentication.
+
+- The warning points to configuring sudo timestamp timeout or doas persist policy (and PAM where available).
+- Continue with `Enter` if you are ready, or cancel to adjust your privilege setup first.
 
 ---
 

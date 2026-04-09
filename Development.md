@@ -32,6 +32,13 @@ Check cognitive complexity specifically:
 ```
 Outputs to `dev/scripts/clippy_cognitive_complexity_report.txt`.
 
+### Security Check Suite (local CI parity)
+Run the consolidated security checks used by CI:
+```bash
+./dev/scripts/security-check.sh
+```
+This runs the local security gate flow (including vulnerability/license/policy checks where configured) so you can catch issues before opening a PR.
+
 ### Generate Documentation
 Generate Rust documentation:
 ```bash
@@ -204,6 +211,17 @@ Tests must be run single-threaded to avoid race conditions:
 cargo test -- --test-threads=1
 # or
 RUST_TEST_THREADS=1 cargo test
+```
+
+### Required local quality/security run order
+
+For branch-ready validation, run in this order from repo root:
+```bash
+cargo fmt --all
+cargo clippy --all-targets --all-features -- -D warnings
+cargo check
+cargo test -- --test-threads=1
+./dev/scripts/security-check.sh
 ```
 
 ### Test Organization

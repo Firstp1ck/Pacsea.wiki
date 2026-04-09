@@ -154,7 +154,7 @@ Pacsea can manage **additional pacman sync repositories** from a user-owned reci
 - **Indexing:** Extra `pacman -Sl` passes used to enrich the package index **skip** `[[repo]]` rows with `enabled = false`, so disabled recipes do not slow or confuse indexing.
 - **All disabled:** Apply is still valid: the managed drop-in becomes a short **comment-only** file (no enabled sections), instead of failing the plan.
 
-Example and comments: see the shipped `config/repos.conf` and `config/examples/repos_example.conf` in the [Pacsea repository](https://github.com/Firstp1ck/Pacsea).
+Example and comments: see the shipped `config/repos.conf` in the [Pacsea repository](https://github.com/Firstp1ck/Pacsea).
 
 ### Sorting persistence
 When you change sorting from the UI, Pacsea persists `sort_mode` back to `settings.conf`, preserving comments.
