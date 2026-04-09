@@ -298,9 +298,11 @@ Pacsea supports voting and unvoting AUR packages directly from the Results list 
 
 **Guided SSH setup helper**:
 - Open **Options → Optional Deps** and select `aur-ssh-setup`.
-- The setup modal guides you through creating/updating the required `~/.ssh/config` host block for AUR voting.
-- If an existing block is detected, Pacsea shows an overwrite confirmation before writing.
-- After setup, the Optional Deps status row refreshes automatically.
+- The setup flow prepares local SSH state first (`~/.ssh/config`, key generation if needed, and host-key readiness) and then shows an **apply key on AUR** confirmation step before running the live SSH validation.
+- If an existing AUR host block is detected in `~/.ssh/config`, Pacsea shows an overwrite confirmation before writing.
+- You can copy the shown public key directly from the setup modal using **`C`** (or the copy action row with the mouse), then paste it into your AUR account SSH keys.
+- Use **`O`** in the setup modal when you want to open the AUR account/login page; Pacsea does not force-open the browser automatically.
+- Success feedback appears after the remote AUR SSH validation succeeds.
 
 **Notes**:
 - If your AUR server-side endpoint does not support vote-state lookup, Pacsea degrades gracefully and still allows vote/unvote actions.
