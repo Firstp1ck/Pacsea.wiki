@@ -6,7 +6,7 @@ For usage examples and workflows, see [How to use Pacsea](How-to-use-Pacsea). Fo
 ### Locations and precedence
 - Primary config directory: `$XDG_CONFIG_HOME/pacsea/` (fallback: `~/.config/pacsea/`)
 - Three config files:
-  - `settings.conf` — app behavior (layout, defaults, visibility, scans, news, mirrors, etc.)
+  - `settings.conf` — app behavior (layout, main vertical stack order, row limits, defaults, visibility, scans, news, mirrors, etc.)
   - `theme.conf` — colors and styling
   - `keybinds.conf` — keyboard shortcuts for all actions
 - Development preference: repo `config/` files are preferred while running with `cargo run`
@@ -44,9 +44,10 @@ When you open a config file from the TUI (Config menu → choose settings, theme
 **Configuration reload (`Ctrl+R`):**
 - Press `Ctrl+R` to explicitly reload configuration at runtime
 - Reloads `theme.conf` (colors and styling are cached in memory)
-- Reloads `settings.conf` (including `locale`, `installed_packages_mode`, etc.)
+- Reloads `settings.conf` (including `locale`, `installed_packages_mode`, **main vertical layout** keys like `main_pane_order` and vertical limits, etc.)
 - A toast message confirms when the configuration is reloaded successfully
 - If `installed_packages_mode` changed, the cache is automatically refreshed and results update without restart
+- If you edit `settings.conf` in an external editor while Pacsea is running, use **`Ctrl+R`** after saving so layout and other cached settings fields are reapplied without restarting
 
 **Keybinds (`keybinds.conf`):**
 - Keybinds are **not cached** — they're read fresh from disk every time they're accessed
@@ -65,6 +66,14 @@ The loader reports precise issues with line numbers and suggestions:
 
 **Layout**:
 - `layout_left_pct`, `layout_center_pct`, `layout_right_pct` — middle row pane widths; must sum to 100
+- `main_pane_order` (alias `layout_main_pane_order`) — top-to-bottom order of the **three main vertical bands**. Value is a comma-separated list containing each of these tokens **exactly once**: `results`, `search`, `package_info`.
+  - **Aliases:** `middle` = search row (search input + Recent + Install panes); `details` = Package Info band (details, PKGBUILD, comments, etc.).
+  - Example (historical default): `main_pane_order = results, search, package_info`
+  - If the line is invalid (wrong tokens, duplicates, etc.), Pacsea logs a warning and **keeps the previous order**.
+- **Vertical row limits** (terminal **row** counts per band; Pacsea still shares space with the terminal, then applies these semantic clamps):
+  - `vertical_min_results`, `vertical_max_results` — results list band
+  - `vertical_min_middle` or `vertical_min_search`, `vertical_max_middle` or `vertical_max_search` — middle row band
+  - `vertical_min_package_info` or `vertical_min_details` — minimum rows for the Package Info band (there is **no** separate `vertical_max_package_info`; the remainder of the terminal height is shared after the other limits)
 
 **Behavior**:
 - `app_dry_run_default` — `true`/`false`; default dry‑run behavior at startup
@@ -76,7 +85,7 @@ The loader reports precise issues with line numbers and suggestions:
   - `interactive`: hands off to the terminal so the privilege tool handles PAM prompts directly (including fingerprint via fprintd, when configured).
 - `sort_mode` — `alphabetical` | `aur_popularity` | `best_matches`
 - `show_recent_pane`, `show_install_pane`, `show_keybinds_footer` — pane/footer visibility
-- `search_startup_mode` — `true`/`false`; when `true`, starts in normal mode (default: `false`, starts in insert mode)
+- `search_startup_mode` — `insert_mode` | `normal_mode`; which mode the search pane uses on startup (default: `insert_mode`)
 - `fuzzy_search` — `true`/`false`; enable fuzzy search mode by default on startup (default: `false`)
 - `updates_refresh_interval` — refresh interval in seconds for checkupdates and AUR helper checks (default: 30)
 - `app_start_mode` — `package` | `news`; choose startup mode (default: `package`). Set to `news` to start directly in News mode. Alias `start_in_news` is accepted for backward compatibility.
@@ -310,5 +319,7 @@ In addition to the **theme repair** step in [Startup: migration and automatic ke
 ### Troubleshooting configuration
 - If you see an alert about unknown/missing/duplicate keys, check the reported line numbers and fix the entries.
 - If pane widths don't add up to 100, Pacsea falls back to defaults at runtime.
+- If `main_pane_order` seems ignored, check the log for a parse warning (invalid lines keep the previous order). After fixing the file, press **`Ctrl+R`** or restart.
+- If vertical min/max combinations cannot be satisfied in a very small terminal, Pacsea **normalizes** limits (max bumped up to at least min, etc.); extreme values still need a reasonable terminal size to look good.
 - Colors must be `#RRGGBB` or `R,G,B` (0‑255). Invalid values are reported.
 - Config files are separate: `settings.conf` for behavior, `theme.conf` for colors, `keybinds.conf` for shortcuts.

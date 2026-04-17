@@ -5,10 +5,11 @@ Fast TUI for searching, inspecting, and queueing pacman/AUR packages on Arch Lin
 - **Security Scan for AUR Packages**: Comprehensive security scanning workflow with multiple tools (ClamAV, Trivy, Semgrep, ShellCheck, VirusTotal, custom patterns, aur-sleuth) and detailed scan summaries
 - **Extended News Mode**: Comprehensive news feed with multiple sources (Arch news, security advisories, package updates with change detection, AUR comments), smart caching for offline access, background processing with automatic retries, streaming updates, AUR balance, filters (Arch/advisory/updates/comments/installed-only, age), search with history, bookmarks, read/unread tracking, and cached article bodies
 - **Unified search**: Fast results across official repos and the AUR
-- **Keyboard‑first**: Minimal keystrokes, Vim‑friendly navigation
+- **Keyboard‑first**: Minimal keystrokes, Vim‑friendly navigation; **mouse wheel** moves the focused row in **System Update**, **Repositories**, **Optional Deps**, and the **Updates available** list when the pointer is over the modal
+- **Configurable main layout**: Reorder the vertical stack (**results**, **search**, **details**) and set per-band row limits in `settings.conf` (`main_pane_order`, `vertical_*` keys — see [Configuration](Configuration#application-settings-settingsconf))
 - **Queue & install**: Space to add, Enter to confirm installs. Press S in the confirm dialog to scan AUR packages before installing
 - **Always‑visible details**: Open package links with a click
-- **PKGBUILD preview**: Toggle viewer; copy PKGBUILD with one click
+- **PKGBUILD preview**: Toggle viewer; copy PKGBUILD with one click; **per-package fetches** do not block each other, and stale responses are dropped when you change rows
 - **Persistent lists**: Recent searches and Install list are saved
 - **Installed‑only mode**: Review and remove installed packages safely (configurable filter mode: leaf only or all explicit)
 - **Package downgrade**: Downgrade installed packages to previous versions using the `downgrade` tool
@@ -19,6 +20,7 @@ Fast TUI for searching, inspecting, and queueing pacman/AUR packages on Arch Lin
 - **AUR package voting (SSH)**: Vote/unvote AUR packages directly from search results with confirmation modal, live vote-state awareness, and guided SSH setup helper
 - **Announcements**: Version-specific and remote announcements shown at startup with clickable URLs and persistent read status
 - **TUI Optional Deps**: Install and verify recommended helper tools directly from a dedicated view with environment-aware defaults
+- **Desktop integration**: Application menu **launcher** and **SVG** icon (`pacsea-bin` / `pacsea-git` install them; the [source tree](https://github.com/Firstp1ck/Pacsea) ships them under `data/` for manual or custom packaging)
 - **Privilege setup assistants**: Guided setup for `sudo` credential cache (sudoers drop-in guidance) and `doas persist` policy from startup tasks and Optional Deps
 - **Long-run auth readiness warnings**: One-time warnings before long operations when privilege settings may trigger mid-run re-authentication pauses
 - **Preflight modal**: Inspect dependencies, files, config conflicts, and optionally run AUR security scans before installs/removals. For Remove actions, review reverse dependencies and affected services

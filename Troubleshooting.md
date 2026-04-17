@@ -425,8 +425,8 @@ tail -f ~/.config/pacsea/logs/pacsea.log | grep --line-buffered -E "(WARN|ERROR|
 
 1. **Reload configuration:**
    - **Theme (`theme.conf`)**: Press `Ctrl+R` in Pacsea to explicitly reload theme colors and styling
-   - **Settings (`settings.conf`)**: Changes take effect automatically — no reload needed (settings are read fresh from disk)
-   - **Keybinds (`keybinds.conf`)**: Changes take effect automatically — no reload needed (keybinds are read fresh from disk)
+   - **Settings (`settings.conf`)**: Many values are **cached in memory** while the TUI runs. After editing the file (especially **layout** keys such as `main_pane_order` or vertical limits), press **`Ctrl+R`** or restart so changes apply reliably.
+   - **Keybinds (`keybinds.conf`)**: Read from disk when used — new shortcuts usually apply on the next keypress without `Ctrl+R`
    - For complete configuration documentation, see [Configuration](Configuration)
 
 2. **Check config file locations:**
@@ -509,6 +509,10 @@ tail -f ~/.config/pacsea/logs/pacsea.log | grep --line-buffered -E "(WARN|ERROR|
 6. **For X11-specific issues:**
    - Ensure `xclip` is installed for clipboard features
    - Verify X server is running: `echo $DISPLAY`
+
+7. **PKGBUILD preview briefly empty or “wrong” after jumping between packages:**
+   - PKGBUILDs are fetched **asynchronously**; a response for an **older** row is discarded when you have already moved the cursor. Wait a moment, toggle the viewer off/on, or select the package again.
+   - A **very slow** or **unreachable** upstream may still take a few seconds; Pacsea uses **short curl timeouts** so failures return faster than an unbounded hang.
 
 ---
 

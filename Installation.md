@@ -53,6 +53,8 @@ Run (AUR installs):
 pacsea                 # default command when installed from AUR
 ```
 
+**Desktop menu entry:** The `pacsea-bin` and `pacsea-git` packages install a **`.desktop`** launcher and **SVG** icon so Pacsea appears in your application menu. If you build from a **git clone**, the same files live under `data/` (`data/pacsea.desktop`, `data/assets/pacsea.svg`) for manual installation or packaging.
+
 ### Install via Cargo
 
 For a universal installation method that works on any system with Rust installed, you can install Pacsea directly from [crates.io](https://crates.io/crates/pacsea) using Cargo:
@@ -160,7 +162,7 @@ For usage instructions and getting started, see [How to use Pacsea](How-to-use-P
 
 Config initialization:
 - On first run, Pacsea creates three config files in `$XDG_CONFIG_HOME/pacsea/` (fallback `~/.config/pacsea/`):
-  - `settings.conf` — app behavior (layout, defaults, visibility, scans, news, etc.)
+  - `settings.conf` — app behavior (layout, main stack order, vertical row limits, defaults, visibility, scans, news, etc.)
   - `theme.conf` — colors and styling
   - `keybinds.conf` — keyboard shortcuts for all actions
 - **Every time you start Pacsea**, the app also **migrates** older combined `pacsea.conf` layouts when present and **repairs** incomplete configs: missing theme palette entries are appended from defaults (or the whole default theme is written if `theme.conf` is empty/missing), and missing settings keys are added—**before** the theme is applied. That avoids broken startups when you upgrade or hand-edit only part of a file. Details: [Configuration](Configuration#startup-migration-and-automatic-key-completion).

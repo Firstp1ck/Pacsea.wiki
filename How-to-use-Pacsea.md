@@ -23,6 +23,17 @@ Tips:
 
 ---
 
+## Main vertical layout (results, search, details)
+
+Pacsea draws the **three stacked main bands** (results list, middle row with search + Recent + Install, and Package Info / details) in an order you choose, and clamps how many **terminal rows** each band may use.
+
+- **Configure:** In `settings.conf`, set `main_pane_order` to a comma-separated permutation of `results`, `search`, and `package_info` (you can use aliases **`middle`** instead of `search` and **`details`** instead of `package_info`). See [Configuration — Layout](Configuration#application-settings-settingsconf) for defaults, aliases, and validation rules.
+- **Heights:** Use `vertical_min_*` / `vertical_max_*` keys for the results and middle rows, and `vertical_min_package_info` (or `vertical_min_details`) for the details band. Keys apply to **semantic** bands, not fixed “top/middle/bottom” slots—so reordering the stack still tunes the correct pane.
+- **Apply while running:** After editing layout keys in an external editor, press **`Ctrl+R`** so Pacsea reloads `settings.conf` into memory (or restart the app).
+- **Menus:** Dropdowns from the top bar anchor to their buttons, so they stay aligned when the results band is not at the top.
+
+---
+
 ## Searching effectively
 
 - Unified search: Pacsea queries official repositories (including optional ones indexed by pacman, such as **BlackArch** when `[blackarch]` is enabled) and the AUR. Extra sync repos declared in **`repos.conf`** are merged into indexing when enabled (see [Custom repositories](#custom-repositories-reposconf-and-repositories-modal)); the Results title bar can expose a **Repos** overflow menu for related filters when applicable.
@@ -97,6 +108,7 @@ The modal merges **your `repos.conf` rows** with a **live pacman scan** (what is
 | **r** | Refresh the signing key for the **selected** row (`pacman-key`, Linux) |
 | **s** | Open the in-tree example file for setup hints |
 | **↑/↓**, **j/k**, **PgUp/PgDn**, **Home/End** | Navigate the list |
+| **Mouse wheel** | When the pointer is **inside** the modal, move the focused row up/down (same as arrow keys) |
 | **Esc** / **q** | Close |
 
 Full detail: [Keyboard Shortcuts — Repositories modal](Keyboard-Shortcuts#repositories-modal).
@@ -329,6 +341,10 @@ Options → "Optional Deps" opens a dedicated view to install and verify recomme
 
 The modal blocks main UI interactions to prevent accidental clicks/keys while configuring.
 
+**Mouse wheel:** With the pointer **inside** the Optional Deps list (not on the small **[Wizard]** button), scroll up/down to move the highlighted row. **[Wizard]** still uses a normal click to open the startup-setup selector.
+
+---
+
 ## System update dialog
 
 Options → "Update System" opens a checklist to run common maintenance actions in a terminal:
@@ -353,6 +369,8 @@ Mirror index operations now include improved error handling and recovery, provid
 
 Use `Space` to toggle items and `Enter` to execute the selected actions.
 
+**Mouse wheel:** With the pointer **inside** the System Update checklist modal, scroll up/down to move the highlighted option (same range as keyboard navigation).
+
 **AUR update behavior**:
 - AUR updates use `-Sua` flag (only updates AUR packages, not official packages which are already updated by pacman)
 - If pacman update fails but AUR update is enabled, a confirmation popup appears asking if you want to continue with AUR update anyway
@@ -369,7 +387,8 @@ Package Info shows:
 - Maintainer and metadata for AUR packages
 
 PKGBUILD preview:
-- Click "Show PKGBUILD" to open an inline preview. Use the mouse wheel to scroll; press Esc to close.
+- Click "Show PKGBUILD" to open an inline preview. Use the mouse wheel to scroll the **text**; press Esc to close.
+- **Fetching:** Each PKGBUILD download runs in its **own** async task so one slow upstream (for example GitLab) does not block other packages’ fetches. If you change rows faster than the network, Pacsea **drops** responses that no longer match the focused package so the viewer does not flash stale scripts. Unreachable hosts fail faster thanks to short **curl** connect/time limits.
 - AUR: `https://aur.archlinux.org/cgit/aur.git/plain/PKGBUILD?h=<name>`
 - Official: Arch GitLab raw `PKGBUILD` (tries `main`, falls back to `master`)
 
@@ -458,6 +477,7 @@ See [Keyboard Shortcuts](Keyboard-Shortcuts#global-shortcuts) for the complete l
 ### Updates available
 - A button at the top of the interface shows how many packages have updates available
 - Click the button to view a detailed list of all available updates, showing both current and new versions for each package
+- **Mouse wheel:** With the pointer over the updates list body, scroll up/down to move the highlighted entry (respects the active `/` filter when set). See [Keyboard Shortcuts — Updates available modal](Keyboard-Shortcuts#updates-available-modal).
 - The update list includes both official repository packages and AUR packages
 - **Preflight integration**: Press Enter on an update to review it in detail before installing
   - Check dependencies, files, and potential conflicts
@@ -590,6 +610,8 @@ Panels dropdown:
 ---
 
 ## Keyboard and mouse essentials
+
+**Modal mouse wheel:** In **System Update**, **Repositories**, **Optional Deps**, and the **Updates available** list, moving the scroll wheel while the pointer is inside the modal moves the **focused row or option** (in addition to normal keyboard navigation).
 
 Core navigation:
 - Help overlay: F1 or `?`

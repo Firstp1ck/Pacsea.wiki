@@ -26,6 +26,8 @@ Quick reference guide for all Pacsea keyboard shortcuts, organized by context an
 
 **Note:** Enter and numpad Enter (keypad Enter) both work for submit/confirm in search, modals, and the password prompt.
 
+**Mouse wheel (modal lists):** When a modal is open, scrolling **inside** the **System Update** checklist, **Repositories** list, **Optional Deps** list, or the **Updates available** list moves the **focused row or option** (same as ↑/↓ where applicable). Optional Deps **[Wizard]** still requires a **click**.
+
 ---
 
 ## Global Shortcuts
@@ -216,6 +218,8 @@ Announcements appear at startup to inform you about important updates, new featu
 | Mouse wheel | Scroll PKGBUILD content |
 | Click "Copy PKGBUILD" | Copy PKGBUILD to clipboard (requires `wl-clipboard` or `xclip`) |
 
+**Fetching:** PKGBUILD text is loaded **asynchronously** per package; switching rows cancels **stale** results so the buffer matches the focused package. See [How to use Pacsea — Package Info and PKGBUILD viewer](How-to-use-Pacsea#package-info-and-pkgbuild-viewer).
+
 ---
 
 ## AUR Comments Viewer
@@ -263,6 +267,7 @@ Opened from **Options → Repositories** (Linux; manages `~/.config/pacsea/repos
 | `s` | Open in-tree example for setup hints |
 | `↑` / `↓` / `j` / `k` | Move selection |
 | `PgUp` / `PgDn`, `Home` / `End` | Page / jump |
+| **Mouse wheel** | Inside the modal rectangle, move selection up/down (mirrors ↑/↓) |
 | `Esc` / `q` | Close |
 
 **Note:** Dismissing some other modals (e.g. Preflight) can **reopen** Repositories with a fresh scan; **`r`** here is only for key refresh and does **not** set that resume behavior.
@@ -306,10 +311,51 @@ See [How to use Pacsea — Custom repositories](How-to-use-Pacsea#custom-reposit
 | `←` / `→` / `Tab` | Toggle sync mode on pacman row (Normal ↔ Force Sync) |
 | `Enter` | Execute selected actions |
 | `Esc` | Cancel and return to main view |
+| **Mouse wheel** | Inside the modal, move the checklist cursor up/down |
 
 **Sync modes** (on pacman update row):
 - **Normal (-Syu)**: Standard sync, refreshes only changed databases
 - **Force Sync (-Syyu)**: Force-refreshes all databases (useful after mirror changes)
+
+---
+
+## Updates available modal
+
+Opened from the **updates** button at the top of the main window (package mode). Shows official and AUR updates with optional multi-select and Preflight handoff.
+
+| Shortcut | Action |
+|----------|--------|
+| `↑` / `↓` / `j` / `k` | Move selection (within the filtered list) |
+| `PgUp` / `PgDn` | Page by 10 rows |
+| `Ctrl+U` / `Ctrl+D` | Page up ~20 / down ~25 rows |
+| `Home` | Jump to first **filtered** entry |
+| `End` or `G` (Shift+g) | Jump to last **filtered** entry |
+| `g` twice (quickly) | Jump to first **filtered** entry (vim-style `gg`) |
+| `/` | Start **filter** mode on the list; `Esc` exits filter editing |
+| `Space` | Toggle multi-select mark on the focused row (batch install via Preflight) |
+| `a` | Select **all** rows currently in the filter |
+| `Enter` | Open Preflight for the focused row, or for all marked rows if any are marked |
+| `Esc` / `q` | Close modal |
+| **Mouse wheel** | Over the list body, move selection up/down (stays in sync with scroll) |
+
+Details and workflows: [How to use Pacsea — Updates available](How-to-use-Pacsea#updates-available).
+
+---
+
+## Optional Deps modal
+
+Opened from **Options → Optional Deps**.
+
+| Shortcut | Action |
+|----------|--------|
+| `↑` / `↓` / `j` / `k` | Move selection |
+| `Space` | Toggle batch selection for installable rows (where supported) |
+| `Enter` | Install selected batch, or run the focused row’s action (install tool, open setup wizard, etc.) |
+| `Esc` / `q` | Close (may continue startup setup flow if applicable) |
+| **Mouse wheel** | Inside the list area, move selection up/down |
+| **Click** **[Wizard]** | Open the startup setup selector (wheel does not substitute for this) |
+
+See [How to use Pacsea — TUI Optional Deps](How-to-use-Pacsea#tui-optional-deps).
 
 ---
 
